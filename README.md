@@ -14,8 +14,20 @@ les donjons, le boss de clan et l'arène.
 > **Windows affiche « Windows a protégé votre ordinateur » ?** C'est normal pour un petit jeu qui n'est pas signé :
 > clique sur **Informations complémentaires**, puis **Exécuter quand même**.
 
-Pas d'installation, pas de compte, tout se joue hors ligne. La sauvegarde est automatique et se trouve dans
-`%APPDATA%\Godot\app_userdata\GachaRPG` (garde-la quand tu passes à une nouvelle version).
+Mets le dossier dans **Documents** ou sur le **Bureau** (pas dans « Program Files » : le jeu ne pourrait pas se
+mettre à jour tout seul).
+
+## En ligne
+
+- Au premier lancement, le jeu te crée un compte (rien à remplir) et te demande un **pseudo** : c'est lui que les
+  autres voient dans l'arène. Ta partie est sauvegardée sur le serveur.
+- Le compte est lié à ton PC : sur un autre ordinateur, tu repartirais de zéro.
+- Si le serveur ne répond pas, le jeu se lance quand même **hors ligne** (avec une partie à part).
+
+## Mises à jour automatiques
+
+À partir de la version 0.2.0, le jeu vérifie au lancement s'il y a une nouvelle version, la télécharge et
+redémarre tout seul. Si tu avais la 0.1.0, télécharge la 0.2.0 une fois à la main.
 
 ## Ce qu'il y a dans le jeu
 
@@ -23,6 +35,7 @@ Pas d'installation, pas de compte, tout se joue hors ligne. La sauvegarde est au
 - **Campagne** de 12 niveaux, puis les modes **Difficile**, **Brutal** et **Cauchemar**
 - **4 donjons** de 20 étages qui donnent chacun leurs sets d'équipement
 - **Boss de clan** avec coffres selon les dégâts, **arène** avec ligues et classement, **quêtes** quotidiennes
+- **Arène en ligne** contre les équipes de défense des autres joueurs, avec classement et ligues
 - Combats avec avatars en pixel art (en cours : seuls quelques héros en ont pour l'instant)
 
 | Combat | Invocation |
