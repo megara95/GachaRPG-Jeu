@@ -1,0 +1,33 @@
+# Annonce chaque release publiée dans le salon Discord #mise-a-jour-herofall.
+# Secret requis : DISCORD_WEBHOOK (URL du webhook « HeroFall »). Lancer à la main : annonce la dernière release.
+name: Annonce Discord
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  annonce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Message dans le salon
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          NOTES: ${{ github.event.release.body }}
+          URL: ${{ github.event.release.html_url }}
+        run: |
+          [ -n "$WEBHOOK" ] || { echo "::error::secret DISCORD_WEBHOOK absent"; exit 1; }
+          if [ -z "$TAG" ]; then  # lancé à la main
+            r=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest")
+            TAG=$(jq -r .tag_name <<<"$r"); NOTES=$(jq -r .body <<<"$r"); URL=$(jq -r .html_url <<<"$r")
+          fi
+          NOTES=$(printf '%s' "$NOTES" | grep -v "^Mise à jour automatique" | head -c 1500)  # Discord : 2000 caractères au plus
+          MSG=$(printf '**HeroFall %s est sortie !**\n\n%s\n\nLe jeu se met à jour tout seul au prochain lancement. Téléchargement et détails : <%s>' "$TAG" "$NOTES" "$URL")
+          jq -n --arg c "$MSG" '{content: $c, allowed_mentions: {parse: []}}' |
+            curl -sSf -X POST -H "Content-Type: application/json" --data @- "$WEBHOOK" > /dev/null
