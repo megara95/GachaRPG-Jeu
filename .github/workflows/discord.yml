@@ -27,7 +27,8 @@ jobs:
             r=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest")
             TAG=$(jq -r .tag_name <<<"$r"); NOTES=$(jq -r .body <<<"$r"); URL=$(jq -r .html_url <<<"$r")
           fi
-          NOTES=$(printf '%s' "$NOTES" | grep -v "^Mise à jour automatique" | head -c 1500)  # Discord : 2000 caractères au plus
+          # Discord : 2000 caractères au plus. On garde des lignes entières jusqu'à 1500 octets, puis « … » si la suite manque.
+          NOTES=$(printf '%s\n' "$NOTES" | grep -v "^Mise à jour automatique" | LC_ALL=C awk -v max=1500 '{ n += length($0) + 1; if (n > max) { cut = 1; exit } print } END { if (cut) print "… (suite sur la page de la version)" }')
           MSG=$(printf '**HeroFall %s est sortie !**\n\n%s\n\nLe jeu se met à jour tout seul au prochain lancement. Téléchargement et détails : <%s>' "$TAG" "$NOTES" "$URL")
           jq -n --arg c "$MSG" '{content: $c, allowed_mentions: {parse: []}}' |
             curl -sSf -X POST -H "Content-Type: application/json" --data @- "$WEBHOOK" > /dev/null
