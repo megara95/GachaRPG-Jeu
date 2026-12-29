@@ -29,8 +29,7 @@
     document.querySelectorAll("[data-l]").forEach(e => { e.hidden = e.dataset.l !== l; });
     document.documentElement.lang = l;
     // captures dans la langue choisie, puis la page ajuste sa vitrine
-    const dossier = l === "de" ? "en" : l; // pas de captures allemandes : on montre les anglaises
-    document.querySelectorAll("img[data-cap]").forEach(i => { i.src = "img/cap/" + dossier + "/" + ("mini" in i.dataset ? "mini/" : "") + i.dataset.cap + ".jpg"; });
+    document.querySelectorAll("img[data-cap]").forEach(i => { i.src = "img/cap/" + l + "/" + ("mini" in i.dataset ? "mini/" : "") + i.dataset.cap + ".jpg"; });
     document.dispatchEvent(new Event("langue"));
     const h1 = document.querySelector("[data-l]:not([hidden]) h1");
     document.title = h1 ? h1.textContent + " — Herofall: Legends" : dico.titre || titreFr;

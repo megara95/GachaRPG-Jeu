@@ -225,7 +225,7 @@ const vignettes = document.querySelectorAll("[data-voir]");
 function voir(b) {
   vignettes.forEach(v => v.setAttribute("aria-pressed", String(v === b)));
   grande.dataset.cap = b.dataset.voir;
-  // on reprend l'adresse de la vignette : langue.js choisit seul le dossier des captures (anglaises pour l'allemand)
+  // on reprend l'adresse de la vignette : langue.js choisit seul le dossier des captures de la langue
   grande.src = b.querySelector("img").src.replace("/mini/", "/");
   grande.alt = legende.textContent = b.querySelector("span").textContent;
 }
