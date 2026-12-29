@@ -1,6 +1,6 @@
-// Langue du site : boutons FR / EN / ES, choix gardé sur l'appareil (aucun envoi).
-// Textes courts : le français est dans la page (data-t), l'anglais et l'espagnol viennent de COMMUN et du T de la page.
-// Textes longs (pages légales) : un bloc par langue (data-l) ; sans JavaScript, les trois blocs se suivent.
+// Langue du site : boutons FR / EN / ES / DE, choix gardé sur l'appareil (aucun envoi).
+// Textes courts : le français est dans la page (data-t), l'anglais, l'espagnol et l'allemand viennent de COMMUN et du T de la page.
+// Textes longs (pages légales) : un bloc par langue (data-l) ; sans JavaScript, les quatre blocs se suivent.
 (function () {
   const COMMUN = {
     en: {
@@ -10,6 +10,10 @@
     es: {
       f_privacy: "Política de privacidad", f_terms: "Condiciones de uso y venta",
       f_delete: "Eliminar mi cuenta", f_legal: "Aviso legal", retour: "Volver a la página de inicio"
+    },
+    de: {
+      f_privacy: "Datenschutzerklärung", f_terms: "Nutzungs- und Verkaufsbedingungen",
+      f_delete: "Mein Konto löschen", f_legal: "Impressum", retour: "Zurück zur Startseite"
     }
   };
   const page = typeof T === "undefined" ? {} : T;
@@ -25,7 +29,8 @@
     document.querySelectorAll("[data-l]").forEach(e => { e.hidden = e.dataset.l !== l; });
     document.documentElement.lang = l;
     // captures dans la langue choisie, puis la page ajuste sa vitrine
-    document.querySelectorAll("img[data-cap]").forEach(i => { i.src = "img/cap/" + l + "/" + ("mini" in i.dataset ? "mini/" : "") + i.dataset.cap + ".jpg"; });
+    const dossier = l === "de" ? "en" : l; // pas de captures allemandes : on montre les anglaises
+    document.querySelectorAll("img[data-cap]").forEach(i => { i.src = "img/cap/" + dossier + "/" + ("mini" in i.dataset ? "mini/" : "") + i.dataset.cap + ".jpg"; });
     document.dispatchEvent(new Event("langue"));
     const h1 = document.querySelector("[data-l]:not([hidden]) h1");
     document.title = h1 ? h1.textContent + " — Herofall: Legends" : dico.titre || titreFr;
@@ -37,6 +42,6 @@
 
   let choix = null;
   try { choix = localStorage.getItem("langue"); } catch (e) {}
-  const connues = ["fr", "en", "es"], appareil = (navigator.language || "fr").slice(0, 2);
+  const connues = ["fr", "en", "es", "de"], appareil = (navigator.language || "fr").slice(0, 2);
   langue(connues.includes(choix) ? choix : connues.includes(appareil) ? appareil : "en");
 })();

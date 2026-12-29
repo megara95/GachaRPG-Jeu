@@ -22,10 +22,11 @@
     <a href="#heros" data-t="m_heros">Héros</a>
     <a href="#images" data-t="m_images">Images</a>
   </nav>
-  <div class="langues" role="group" aria-label="Langue / Language / Idioma">
+  <div class="langues" role="group" aria-label="Langue / Language / Idioma / Sprache">
     <button type="button" data-lang="fr" aria-pressed="true">FR</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
     <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" data-lang="de" aria-pressed="false">DE</button>
   </div>
 </header>
 
@@ -40,7 +41,7 @@
       <ul class="gages">
         <li data-t="g1">Gratuit</li>
         <li data-t="g2">Sans publicité</li>
-        <li data-t="g3">Français, anglais, espagnol</li>
+        <li data-t="g3">Français, anglais, espagnol, allemand</li>
       </ul>
     </div>
   </section>
@@ -50,7 +51,7 @@
       <div><dt data-t="n1">héros à rallier</dt><dd>249</dd></div>
       <div><dt data-t="n2">factions</dt><dd>8</dd></div>
       <div><dt data-t="n3">éléments</dt><dd>5</dd></div>
-      <div><dt data-t="n4">langues</dt><dd>3</dd></div>
+      <div><dt data-t="n4">langues</dt><dd>4</dd></div>
     </dl>
   </section>
 
@@ -137,7 +138,7 @@ const T = {
     m_jeu: "The game", m_heros: "Heroes", m_images: "Screenshots",
     phrase: "Break the Seals. Rally the heroes. Write your legend.",
     suite: "The turn-based hero collection RPG, on Android.",
-    play_p: "Get it on", g1: "Free to play", g2: "No ads", g3: "French, English, Spanish",
+    play_p: "Get it on", g1: "Free to play", g2: "No ads", g3: "French, English, Spanish, German",
     n1: "heroes to rally", n2: "factions", n3: "elements", n4: "languages",
     s_jeu: "The game", h_atouts: "What awaits you",
     a1t: "249 heroes to collect", a1p: "Break Seals to recruit 3- to 5-star heroes. Drop rates are shown before every summon.",
@@ -165,7 +166,7 @@ const T = {
     m_jeu: "El juego", m_heros: "Héroes", m_images: "Imágenes",
     phrase: "Rompe los Sellos. Reúne a los héroes. Escribe tu leyenda.",
     suite: "El RPG de colección por turnos, en Android.",
-    play_p: "Disponible en", g1: "Gratis", g2: "Sin publicidad", g3: "Francés, inglés, español",
+    play_p: "Disponible en", g1: "Gratis", g2: "Sin publicidad", g3: "Francés, inglés, español, alemán",
     n1: "héroes por reunir", n2: "facciones", n3: "elementos", n4: "idiomas",
     s_jeu: "El juego", h_atouts: "Lo que te espera",
     a1t: "249 héroes para coleccionar", a1p: "Rompe Sellos para reclutar héroes de 3 a 5 estrellas. Las probabilidades se muestran antes de cada invocación.",
@@ -188,6 +189,34 @@ const T = {
     f_support: "¿Una pregunta o un problema en el juego? Escríbenos:",
     titre: "Herofall: Legends — RPG de colección por turnos",
     desc: "Herofall: Legends: invoca a 249 héroes, forma tu equipo y enfréntate a jefes, gremios y la arena. Gratis en Android."
+  },
+  de: {
+    m_jeu: "Das Spiel", m_heros: "Helden", m_images: "Bilder",
+    phrase: "Brich die Siegel. Versammle die Helden. Schreib deine Legende.",
+    suite: "Das rundenbasierte Sammel-RPG für Android.",
+    play_p: "Jetzt bei", g1: "Kostenlos", g2: "Ohne Werbung", g3: "Französisch, Englisch, Spanisch, Deutsch",
+    n1: "Helden zum Sammeln", n2: "Fraktionen", n3: "Elemente", n4: "Sprachen",
+    s_jeu: "Das Spiel", h_atouts: "Das erwartet dich",
+    a1t: "249 Helden zum Sammeln", a1p: "Brich Siegel, um Helden mit 3 bis 5 Sternen zu rekrutieren. Die Chancen werden vor jeder Beschwörung angezeigt.",
+    a2t: "Rundenbasierte Kämpfe", a2p: "Fünf Elemente, die einander kontern, Fähigkeiten zum Verketten und ein Team, das du auf den Gegner abstimmst.",
+    a3t: "8 Fraktionen", a3p: "Jede Fraktion hat ihre Helden und ihren Turm zum Erklimmen.",
+    a4t: "Gilden", a4p: "Clanboss, Gildenkrieg und ein Markt nur für Mitglieder.",
+    a5t: "Eine Arena", a5p: "Tritt gegen die Teams anderer Spieler an und steig von Liga zu Liga auf.",
+    a6t: "Dein Fortschritt kommt mit", a6p: "Verknüpfe dein Google-Konto oder eine E-Mail-Adresse, um deinen Spielstand auf einem anderen Gerät wiederzufinden.",
+    s_heros: "Die Helden", h_heros: "Hinter jedem Siegel eine Legende",
+    p_heros: "Ritter, Magier, Bestien und Kreaturen der Tiefe: Jeder Held hat sein Element, seine Fähigkeiten und seinen Platz im Team.",
+    s_images: "Bilder", h_captures: "Das Spiel in Bildern",
+    c1: "Beschwörung von zehn Helden", c2: "Ein Kampagnenkampf", c3: "Der Koloss, Clanboss",
+    c4: "Das Portal und seine drei Siegel, mit Chancen", c5: "Der Fraktionsindex", c6: "Die Arena und ihre Rangliste",
+    c7: "Stell dein Team zusammen", c8: "Die Gildenrangliste",
+    note_captures: "Screenshots des Spiels auf dem Handy.",
+    s_achats: "Unsere Versprechen", h_achats: "Kostenlos, mit optionalen Käufen",
+    achats: "Herofall: Legends ist kostenlos spielbar. Das Spiel bietet optionale Käufe an, darunter Zufallsgegenstände (die Beschwörungen). Die Chancen werden im Spiel vor jeder Beschwörung angezeigt, und es wird keine Werbung gezeigt.",
+    e1: "Chancen vor jeder Beschwörung sichtbar", e2: "Keine Werbung, keine Werbetracker", e3: "Konto direkt im Spiel löschbar",
+    h_appel: "Die Siegel warten nur auf dich", p_appel: "Herofall: Legends ist bei Google Play erhältlich.",
+    f_support: "Eine Frage oder ein Problem im Spiel? Schreib uns:",
+    titre: "Herofall: Legends — rundenbasiertes Sammel-RPG",
+    desc: "Herofall: Legends: Beschwöre 249 Helden, stell dein Team zusammen und stell dich Bossen, Gilden und der Arena. Kostenlos für Android."
   }
 };
 // Vitrine : la vignette choisie passe en grand ; « langue » est émis par langue.js après chaque changement de langue.
@@ -196,7 +225,8 @@ const vignettes = document.querySelectorAll("[data-voir]");
 function voir(b) {
   vignettes.forEach(v => v.setAttribute("aria-pressed", String(v === b)));
   grande.dataset.cap = b.dataset.voir;
-  grande.src = "img/cap/" + document.documentElement.lang + "/" + b.dataset.voir + ".jpg";
+  // on reprend l'adresse de la vignette : langue.js choisit seul le dossier des captures (anglaises pour l'allemand)
+  grande.src = b.querySelector("img").src.replace("/mini/", "/");
   grande.alt = legende.textContent = b.querySelector("span").textContent;
 }
 vignettes.forEach(b => b.addEventListener("click", () => voir(b)));
