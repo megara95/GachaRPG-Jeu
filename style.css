@@ -1,4 +1,4 @@
-/* Site herofall.net : une feuille pour la page de présentation et les pages légales. Aucune ressource externe. */
+/* Site herofall.net : une feuille pour la page de présentation et les pages légales. */
 :root {
   --nuit: #070b18;
   --nuit-2: #0e152b;
@@ -238,4 +238,30 @@ mark { background: #5a1f17; color: #ffd9d2; padding: 0 .25rem; border-radius: .2
   .defile { overflow-x: auto; }
   .atouts li, .bouton { transition: none; }
   .atouts li:hover { transform: none; }
+}
+
+/* Choix de mesure d’audience, dans le flux pour laisser le site accessible. */
+.audience {
+  position:relative; z-index:3; /* au-dessus du visuel d’accueil qui remonte sous le bandeau */
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:.7rem 1.5rem; padding:1rem max(1.25rem, (100% - 71.5rem) / 2);
+  background:var(--nuit-2); border-bottom:1px solid var(--bord);
+  text-align:left; color:var(--texte); font-size:.94rem; line-height:1.45;
+}
+.audience strong {color:var(--or-clair); font:700 1.12rem var(--titres)}
+.audience > div:first-child {flex:1 1 32rem; min-width:0}
+.audience p, .pied .audience p {margin:.3rem 0 0}
+.audience-actions {display:flex; flex:1 1 16rem; max-width:22rem; gap:.625rem}
+.audience-actions button, .audience-manage {color:var(--texte); cursor:pointer; font:inherit}
+.audience-actions button {
+  flex:1; min-height:2.75rem; background:var(--nuit-3); padding:.55rem .65rem;
+  border:1px solid var(--or-fonce); border-radius:.55rem; font-weight:600;
+}
+.audience-actions button:hover {border-color:var(--or); color:var(--or-clair)}
+.audience-manage {background:none; border:0; padding:.6rem 0}
+.audience-manage:hover {color:var(--or)}
+.pied .audience {max-width:70rem; margin:0 auto 1rem; padding:1rem; border:1px solid var(--bord); border-radius:.75rem}
+@media (max-width:32rem) {
+  .audience {padding:.85rem 1rem}
+  .audience-actions {max-width:none; flex-basis:100%}
 }

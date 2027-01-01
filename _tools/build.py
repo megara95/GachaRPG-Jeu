@@ -180,6 +180,7 @@ class Edition:
 <link rel="stylesheet" href="/guides.css">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 <script defer src="/guides.js"></script>
+<script defer src="/audience.js"></script>
 </head>
 <body>'''
 

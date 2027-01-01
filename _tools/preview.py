@@ -8,7 +8,7 @@ if SITE==DEST or SITE in DEST.parents or DEST in SITE.parents:
     raise ValueError('Choose a separate output directory')
 DEST.mkdir(parents=True,exist_ok=False)
 shutil.copytree(SITE/'img',DEST/'img')
-for name in ['favicon.png','style.css','guides.css','guides.js','langue.js']:
+for name in ['favicon.png','style.css','guides.css','guides.js','langue.js','audience.js']:
     shutil.copyfile(SITE/name,DEST/name)
 script=DEST/'langue.js'
 script.write_text(script.read_text(encoding='utf-8').replace('l === "fr" ? "/" : "/" + l + "/"','l === "fr" ? "../index.html" : "../" + l + "/index.html"'),encoding='utf-8')

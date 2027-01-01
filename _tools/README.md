@@ -29,6 +29,12 @@ Pour présenter de nouveaux héros avant leur sortie, ajouter `--preview` à la 
 
 Le dossier de prévisualisation doit être neuf. Son fichier index.html s’ouvre directement dans un navigateur. Seul le contenu du dépôt du site est destiné à la publication. Le dossier de prévisualisation est indépendant.
 
+## Matomo Cloud
+
+Le fichier `audience.js` est commun aux pages générées et aux quatre pages légales. Seule l’origine HTTPS de production active la mesure. Le script Matomo du site 20 se charge après acceptation, sans cookie de suivi. Le navigateur conserve le choix 180 jours. Le bouton du pied de page permet de le modifier.
+
+`python _tools/check_audience.py` teste le consentement, les traductions, les pages vues et le lien Google Play avec Chromium. Le test charge le vrai script du CDN et intercepte les requêtes vers le collecteur pour ne pas gonfler les statistiques.
+
 ## Après la mise en ligne
 
 Contrôler le sitemap à https://herofall.net/sitemap.xml puis l’envoyer dans Search Console si la propriété est vérifiée. Suivre les impressions, clics et requêtes des guides par langue. Comparer les périodes de 28 jours et distinguer les recherches portant sur le nom du jeu des recherches sur ses héros.
