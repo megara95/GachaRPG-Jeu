@@ -3,48 +3,88 @@
 |Herofall: Legends – Turn-based RPG for Android|Build a team of four heroes, unlock bonds and take on the world boss. Explore the official Herofall: Legends hero database and strategy guides.
 |Herofall: Legends – RPG por turnos para Android|Forma un equipo de cuatro héroes, activa sus vínculos y enfréntate al jefe mundial. Descubre la guía de héroes y las estrategias de Herofall: Legends.
 |Herofall: Legends – Rundenbasiertes RPG für Android|Stelle vier Helden auf, nutze ihre Verbindungen und fordere den Weltboss heraus. Entdecke das Heldenlexikon und die offiziellen Tipps für Herofall: Legends.
+|Herofall: Legends – GDR a turni per Android|Crea una squadra di quattro eroi, attiva i loro legami e sfida il boss mondiale. Scopri il wiki e le guide ufficiali di Herofall: Legends.
+|Herofall: Legends – RPG berbasis giliran untuk Android|Susun tim berisi empat pahlawan, aktifkan ikatan, dan hadapi bos dunia. Jelajahi wiki dan panduan resmi Herofall: Legends.
+|Herofall: Legends – Android için sıra tabanlı RPG|Dört kahramanlık takımını kur, bağları etkinleştir ve dünya boss’uyla savaş. Herofall: Legends’ın resmî vikisini ve rehberlerini keşfet.
+|Herofall: Legends – Turowa gra RPG na Androida|Stwórz drużynę czworga bohaterów, aktywuj więzi i zmierz się z bossem świata. Odkryj oficjalną wiki i poradniki do Herofall: Legends.
 # heroes
 heros|Wiki des {total} héros|Filtrez les héros par élément, rôle, faction ou rareté. Ouvrez une fiche pour consulter ses compétences, son aura de chef et ses liens.
 heroes|Wiki of all {total} heroes|Filter the roster by element, role, faction or rarity. Open a hero’s entry to check their skills, leader aura and bonds.
 heroes|Guía de los {total} héroes|Filtra por elemento, rol, facción o rareza. Abre la ficha de un héroe para ver sus habilidades, su aura de líder y sus vínculos.
 helden|Lexikon aller {total} Helden|Filtere nach Element, Rolle, Fraktion oder Seltenheit. Öffne einen Eintrag, um Fähigkeiten, Anführeraura und Verbindungen zu sehen.
+eroi|Wiki dei {total} eroi|Filtra per elemento, ruolo, fazione o rarità. Apri la scheda di un eroe per scoprirne abilità, aura del capo e legami.
+pahlawan|Wiki {total} pahlawan|Filter berdasarkan elemen, peran, faksi, atau kelangkaan. Buka profil pahlawan untuk melihat keahlian, aura pemimpin, dan ikatannya.
+kahramanlar|{total} kahramanın vikisi|Elemente, role, gruba veya nadirliğe göre filtrele. Becerileri, lider aurasını ve bağları görmek için bir kahraman seç.
+bohaterowie|Wiki wszystkich bohaterów ({total})|Filtruj według żywiołu, roli, frakcji lub rzadkości. Otwórz kartę bohatera, aby sprawdzić umiejętności, aurę lidera i więzi.
 # start
 guides/debuter|Bien débuter et obtenir Séléné|Que faire la première semaine dans Herofall ? Voici comment récupérer les cadeaux de connexion, obtenir Séléné et utiliser un code de parrainage.
 guides/getting-started|Beginner’s guide to unlocking Séléné|Plan your first week in Herofall. Find out how to claim login rewards, unlock Séléné and use a friend’s referral code.
 guias/primeros-pasos|Primeros pasos para conseguir a Séléné|Aprovecha tu primera semana en Herofall. Aprende a recoger los regalos diarios, conseguir a Séléné y canjear el código de un amigo.
 ratgeber/einstieg|Einsteigertipps für deine erste Woche|So holst du in Herofall deine täglichen Belohnungen ab, schaltest Séléné frei und löst den Einladungscode eines Freundes ein.
+guide/primi-passi|Guida per principianti per ottenere Séléné|Scopri i premi dei primi sette giorni, come ottenere Séléné e dove inserire un codice invito per ricevere 100 gemme.
+panduan/pemula|Panduan pemula untuk mendapatkan Séléné|Lihat hadiah tujuh hari pertama, cara mendapatkan Séléné, dan tempat memasukkan kode undangan untuk 100 permata.
+rehber/baslangic|Yeni başlayanlar için Séléné rehberi|İlk yedi gün ödüllerini keşfet, Séléné’yi nasıl alacağını ve 100 mücevher için davet kodunu nereye gireceğini öğren.
+poradniki/poczatek-gry|Jak zdobyć Séléné na początku gry|Sprawdź nagrody za pierwsze siedem dni, dowiedz się, jak zdobyć Séléné i gdzie wpisać kod na 100 klejnotów.
 # team
 guides/equipe|Quelle équipe choisir en campagne ?|Brann, Ondine, Sylve et Lyra forment une équipe de départ équilibrée. Apprenez à changer de chef et à exploiter le lien Premiers compagnons.
 guides/team-building|How to build your first campaign team|Use Brann, Ondine, Sylve and Lyra to learn when to switch leaders, how First Companions works and which element to target.
 guias/equipo|Cómo formar tu primer equipo de campaña|Descubre cómo combinar a Brann, Ondine, Sylve y Lyra, cuándo cambiar de líder y qué ventaja te da el vínculo Primeros compañeros.
 ratgeber/team|Das erste Team für die Kampagne|So setzt du Brann, Ondine, Sylve und Lyra ein, wechselst den Anführer und nutzt die Verbindung Erste Gefährten.
+guide/prima-squadra|La prima squadra per la campagna|Con Brann, Ondine, Sylve e Lyra impara a scegliere il capo, attivare Primi compagni e sfruttare il vantaggio elementale.
+panduan/tim-pertama|Cara menyusun tim kampanye pertama|Bersama Brann, Ondine, Sylve, dan Lyra, pelajari cara memilih pemimpin, mengaktifkan Rekan Pertama, dan memakai keunggulan elemen.
+rehber/ilk-takim|İlk sefer takımını kur|Brann, Ondine, Sylve ve Lyra ile lider seçimini, İlk Yoldaşlar bağını ve element üstünlüğünü öğren.
+poradniki/pierwsza-druzyna|Jak zbudować pierwszą drużynę do kampanii|Na przykładzie Branna, Ondine, Sylve i Lyry poznaj dobór lidera, więź „Pierwsi towarzysze” i przewagę żywiołów.
 # seals
 guides/invocations|Invocations et taux des Sceaux|Comparez les chances des Sceaux de jade, d’azur et écarlates. Découvrez quand le Portail garantit un héros 5 étoiles et quels héros sont exclus.
 guides/summoning|Summon rates and the 5-star guarantee|Compare Jade, Azure and Scarlet Seals, learn how the Portal guarantees a 5-star hero and see which heroes cannot be summoned.
 guias/invocaciones|Invocaciones y probabilidades de los Sellos|Compara los Sellos de jade, de azur y escarlatas. Descubre cuándo el Portal garantiza un héroe de 5 estrellas y qué héroes quedan fuera.
 ratgeber/beschwoerung|Siegel und die 5-Sterne-Garantie|Vergleiche die Chancen von Jade-, Azur- und Scharlachsiegeln. Erfahre, wann das Portal fünf Sterne garantiert und welche Helden du dort nicht bekommst.
+guide/evocazioni|Probabilità di evocazione e garanzia da 5 stelle|Confronta i sigilli di giada, azzurri e scarlatti. Scopri come funziona la garanzia da 5 stelle e quali eroi non si possono evocare.
+panduan/pemanggilan|Peluang pemanggilan dan jaminan bintang 5|Bandingkan Segel Giok, Biru, dan Merah. Pelajari jaminan bintang 5 dan lihat pahlawan yang tidak bisa dipanggil.
+rehber/kahraman-cagirma|Çağrı oranları ve 5 yıldız garantisi|Yeşim, Mavi ve Kızıl Mühürleri karşılaştır. 5 yıldız garantisini incele ve hangi kahramanların çağrılamadığını öğren.
+poradniki/przywolania|Szanse przywołania i gwarancja 5 gwiazdek|Porównaj jadeitowe, lazurowe i szkarłatne pieczęcie. Sprawdź gwarancję 5 gwiazdek i listę bohaterów niedostępnych z przywołań.
 # boss
 guides/boss-mondial|Boss mondial – L’Avaleur d’étoiles|Un plan pour les six premiers tours du boss mondial de Herofall. Neutralisez le Bras gardien, protégez le héros marqué et préparez la rupture.
 guides/world-boss|World boss guide – The Star Devourer|A turn-by-turn plan for the first six turns. Deal with the Guardian Arm, protect the marked hero and break the world boss before Cataclysm.
 guias/jefe-mundial|Jefe mundial – El Devorador de estrellas|Un plan para los seis primeros turnos. Destruye el Brazo guardián, protege al héroe marcado y rompe la defensa del jefe antes del Cataclismo.
 ratgeber/weltboss|Weltboss – Der Sternenverschlinger|Ein Plan für die ersten sechs Züge. Besiege den Wächterarm, rette den markierten Helden und brich den Weltboss vor dem Kataklysmus.
+guide/boss-mondiale|Boss mondiale – Il Divoratore di stelle|Pianifica i primi sei turni. Distruggi il braccio guardiano, salva l’eroe marchiato e spezza la guardia prima del Cataclisma.
+panduan/bos-dunia|Panduan bos dunia – Pemakan Bintang|Atur enam giliran pertama. Hancurkan Lengan Penjaga, selamatkan pahlawan bertanda, dan patahkan pertahanan bos sebelum Bencana.
+rehber/dunya-bossu|Dünya boss’u rehberi – Yıldız Yutan|İlk altı turu planla. Koruyucu kolu yok et, işaretli kahramanı kurtar ve Kıyamet öncesi savunmayı kır.
+poradniki/boss-swiata|Boss świata – Pożeracz Gwiazd|Zaplanuj sześć pierwszych tur. Zniszcz ramię strażnika, ocal oznaczonego bohatera i przełam obronę przed Kataklizmem.
 # press
 presse|Espace presse et créateurs|Téléchargez le logo et les captures de Herofall: Legends, découvrez la bande-annonce de gameplay et retrouvez les informations du jeu Android.
 press|Press kit for creators and media|Download the Herofall: Legends logo and Android screenshots, watch the gameplay trailer and get the key facts about the game.
 prensa|Material de prensa y creadores|Descarga el logotipo y las capturas de Herofall: Legends, mira el tráiler de jugabilidad y consulta los datos del juego para Android.
 presse|Presse und Medien|Hier findest du Logo, Android-Screenshots und den Gameplay-Trailer von Herofall: Legends sowie die wichtigsten Informationen zum Spiel.
+stampa|Kit per la stampa e i creatori di contenuti|Scarica il logo e le schermate di Herofall: Legends, guarda il trailer e consulta le informazioni sul gioco.
+pers|Kit pers untuk kreator dan media|Unduh logo dan tangkapan layar Herofall: Legends, tonton cuplikan permainan, dan lihat informasi gim.
+basin|İçerik üreticileri ve medya için basın kiti|Herofall: Legends logosunu ve ekran görüntülerini indir, oynanış fragmanını izle ve oyun bilgilerine göz at.
+prasa|Materiały dla twórców i mediów|Pobierz logo i zrzuty ekranu z Herofall: Legends, obejrzyj zwiastun rozgrywki i poznaj najważniejsze informacje.
 # events
 evenements|Calendrier des événements et tournois|Consultez les prochaines rotations de trois jours, les horaires du boss mondial et le calcul des points d’arène et d’invocation.
 events|Event calendar and tournaments|Plan ahead with the three-day event rotation, world boss schedule and scoring rules for arena wins and summons.
 eventos|Calendario de eventos y torneos|Consulta las rotaciones de tres días, los horarios del jefe mundial y los puntos que consigues en la arena y al invocar.
 events|Eventkalender und Turniere|Plane die nächsten drei Tage mit dem Eventkalender, den Zeiten für den Weltboss und der Punktevergabe in der Arena und bei Beschwörungen.
+eventi|Calendario degli eventi e tornei|Pianifica gli eventi di tre giorni, gli scontri con il boss mondiale e i tornei dell’arena e di evocazione.
+acara|Kalender acara dan turnamen|Lihat rotasi acara tiga harian, jadwal bos dunia, serta aturan poin arena dan pemanggilan.
+etkinlikler|Etkinlik takvimi ve turnuvalar|Üç günlük etkinlik sırasını, dünya boss’u takvimini ve arena ile çağrı puanlarını incele.
+wydarzenia|Kalendarz wydarzeń i turnieje|Sprawdź trzydniową rotację wydarzeń, terminy walk z bossem świata i punktację za arenę oraz przywołania.
 # codes
 guides/code-parrainage|Code de parrainage et gemmes|Où saisir un code Herofall et comment obtenir les 100 gemmes ? Retrouvez les conditions pour les nouveaux comptes et les récompenses du parrain.
 guides/referral-code|Referral codes and gems|Find where to enter a Herofall referral code for 100 gems, who is eligible and when the player who invited you gets their rewards.
 guias/codigo-invitacion|Código de invitación y gemas|Descubre dónde introducir el código de un amigo para recibir 100 gemas en Herofall y cuándo se entregan las recompensas por invitar.
 ratgeber/einladungscode|Einladungscode und Edelsteine|So löst du in Herofall den Code eines Freundes für 100 Edelsteine ein. Erfahre, welche Voraussetzungen gelten und wann die Belohnungen ankommen.
+guide/codice-invito|Codici invito e gemme|Scopri dove inserire il codice invito per 100 gemme e quando riceve i premi chi ti ha invitato.
+panduan/kode-undangan|Kode undangan dan permata|Cari tahu cara memasukkan kode undangan untuk 100 permata dan kapan pengundang mendapat hadiah.
+rehber/davet-kodu|Davet kodları ve mücevherler|100 mücevher için davet kodunu nereye gireceğini ve davet eden kişinin ne zaman ödül alacağını öğren.
+poradniki/kod-polecajacy|Kody polecające i klejnoty|Dowiedz się, gdzie wpisać kod na 100 klejnotów i kiedy osoba zapraszająca dostanie nagrody.
 # builds
 guides/compositions|Trois équipes pour la campagne et les boss|Choisissez quatre héros selon le combat. Comparez une équipe de départ, une équipe Feu et une équipe pour survivre au boss mondial.
 guides/team-comps|Three team comps for campaign and bosses|Pick four heroes for each fight. Compare an early campaign lineup, a Fire damage team and a world boss survival team.
 guias/composiciones|Tres equipos para campaña y jefes|Elige cuatro héroes según el combate. Compara un equipo inicial, uno de Fuego y otro para sobrevivir al jefe mundial.
 ratgeber/teamvorschlaege|Drei Teams für Kampagne und Bosse|Wähle vier Helden für deinen Kampf. Vergleiche ein Einsteigerteam, ein Feuerteam und ein Team für längere Kämpfe gegen den Weltboss.
+guide/squadre|Tre squadre per la campagna e i boss|Scegli quattro eroi per ogni battaglia. Confronta la squadra iniziale, una squadra di Fuoco e una per resistere al boss mondiale.
+panduan/komposisi-tim|Tiga tim untuk kampanye dan bos|Pilih empat pahlawan untuk tiap pertempuran. Bandingkan tim awal, tim Api, dan tim yang mampu bertahan melawan bos dunia.
+rehber/takimlar|Sefer ve boss savaşları için üç takım|Her savaş için dört kahraman seç. İlk takımını, Ateş takımını ve dünya boss’una dayanacak bir takımı karşılaştır.
+poradniki/sklady-druzyn|Trzy drużyny do kampanii i walk z bossami|Wybierz czworo bohaterów do każdej walki. Porównaj drużynę startową, grupę ognia i skład do walki z bossem świata.

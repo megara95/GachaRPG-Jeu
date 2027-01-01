@@ -7,6 +7,10 @@
     fr: ["Désactiver la mesure d’audience", "Activer la mesure d’audience"],
     en: ["Disable analytics", "Enable analytics"],
     es: ["Desactivar la medición de audiencia", "Activar la medición de audiencia"],
+    it: ["Disattiva le statistiche", "Attiva le statistiche"],
+    id: ["Nonaktifkan analitik", "Aktifkan analitik"],
+    tr: ["Analizi kapat", "Analizi aç"],
+    pl: ["Wyłącz statystyki", "Włącz statystyki"],
     de: ["Besucherstatistik deaktivieren", "Besucherstatistik aktivieren"]
   };
 

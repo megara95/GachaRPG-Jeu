@@ -1,10 +1,10 @@
 # Édition du site Herofall
 
-Les fichiers HTML à la racine et dans les répertoires localisés sont prêts pour GitHub Pages. Le domaine reste défini dans CNAME. La racine correspond au français et les versions anglaise, espagnole et allemande sont sous /en/, /es/ et /de/.
+Les fichiers HTML à la racine et dans les répertoires localisés sont prêts pour GitHub Pages. Le domaine reste défini dans CNAME. Le français occupe la racine. Les sept autres langues sont accessibles sous /en/, /es/, /de/, /it/, /id/, /tr/ et /pl/.
 
 ## Mettre à jour les contenus
 
-Modifier home.tpl et home.json pour la présentation, pages.txt pour les adresses et les métadonnées et guides.txt pour les conseils. Les langues se suivent dans l’ordre FR, EN, ES, DE. Les fiches de héros sont générées à partir des données et traductions du jeu. Les illustrations proviennent des ressources du projet. Les informations juridiques restent éditées dans les quatre pages existantes.
+Modifier home.tpl et home.json pour la présentation, pages.txt pour les adresses et les métadonnées et guides.txt pour les conseils. Les langues se suivent dans l’ordre FR, EN, ES, DE, IT, ID, TR, PL. Les fiches de héros sont générées à partir des données et traductions du jeu. Les illustrations proviennent des ressources du projet. Les informations juridiques restent éditées dans les quatre pages existantes.
 
 Après une modification des récompenses, des règles de combat ou du calendrier, relire les guides et vérifier les données chiffrées. Le calendrier calcule les périodes avec l’horloge de l’appareil et la rotation de la version utilisée pour générer le site. Il ne consulte pas le serveur. Le changement de période est testé à 23 h UTC.
 
@@ -12,7 +12,7 @@ Après une modification des récompenses, des règles de combat ou du calendrier
 
 Le générateur lit le catalogue du jeu, ses traductions et les portraits de la version choisie. Il applique la règle du Portail pour les exclusivités, y compris le héros final de l’histoire. Les compteurs de l’accueil, les titres et métadonnées, les filtres du wiki, le guide des invocations et le texte de presse utilisent ces mêmes données. Aucun total de héros à modifier à la main.
 
-Générer depuis la version publiée du jeu. Avant de mettre en ligne, vérifier les quatre langues avec check.py. Le contrôle compare les identifiants des fiches, les catégories d’invocation et les chiffres annoncés sur le site.
+Générer depuis la version publiée du jeu. Avant de mettre en ligne, vérifier les huit langues avec check.py. Le contrôle compare les identifiants des fiches, les catégories d’invocation et les chiffres annoncés sur le site.
 
 ## Générer et tester
 
@@ -27,11 +27,13 @@ python _tools/preview.py ../Herofall-apercu
 
 Pour présenter de nouveaux héros avant leur sortie, ajouter `--preview` à la commande de génération. Le bandeau de disponibilité disparaît à la prochaine génération normale. Conserver dans `_tools/version.txt` le tag de la dernière version publiée.
 
+Les nouvelles langues utilisent la bande-annonce anglaise tant que leur vidéo locale n’est pas renseignée dans VIDEOS. Le libellé et la langue de la vidéo doivent correspondre à la bande-annonce retenue.
+
 Le dossier de prévisualisation doit être neuf. Son fichier index.html s’ouvre directement dans un navigateur. Seul le contenu du dépôt du site est destiné à la publication. Le dossier de prévisualisation est indépendant.
 
 ## Matomo Cloud
 
-Le fichier `audience.js` est commun aux pages générées et aux quatre pages légales. Seule l’origine HTTPS de production active la mesure. Le site 20 utilise Matomo sans bandeau, sans cookie de suivi ni détection des caractéristiques du navigateur. Vérifier les réglages CNIL de cette propriété dans Matomo Cloud avant de passer en mode automatique. Le navigateur conserve le choix 180 jours. Le bouton du pied de page permet de le modifier.
+Le fichier `audience.js` est commun aux pages générées et aux quatre pages légales. Seule l’origine HTTPS de production active la mesure. Le site 20 utilise Matomo sans bandeau, sans cookie de suivi ni détection des caractéristiques du navigateur. Le navigateur conserve le refus pendant 180 jours. Le bouton du pied de page permet de le modifier.
 
 `python _tools/check_audience.py` teste le droit d’opposition, les traductions, les pages vues et le lien Google Play avec Chromium. Le test charge le vrai script du CDN et intercepte les requêtes vers le collecteur pour ne pas gonfler les statistiques.
 

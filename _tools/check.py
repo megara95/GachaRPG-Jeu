@@ -8,7 +8,8 @@ SITE=Path(__file__).resolve().parent.parent
 urls=[u.text for u in ET.parse(SITE/'sitemap.xml').iterfind('.//{*}loc')]
 base='https://herofall.net'
 paths=[urlparse(u).path for u in urls]
-assert len(paths)==len(set(paths))==44
+languages={'fr','en','es','de','it','id','tr','pl'}
+assert len(paths)==len(set(paths))==10*len(languages)+4
 assets={str(f.relative_to(SITE)).replace('\\','/') for f in SITE.rglob('*') if f.is_file()}
 titles=set()
 links=[]
@@ -41,7 +42,7 @@ for path in paths:
     assert len(doc.select('h1'))==1
     assert doc.select_one('meta[name=description]')['content']
     alt={a['hreflang']:a['href'] for a in doc.select('link[hreflang]')}
-    assert sorted(alt)==['de','en','es','fr','x-default']
+    assert set(alt)==languages|{'x-default'}
     assert alt[doc.html['lang']]==base+path
     alternates[base+path]=alt
     lang=doc.html['lang']
@@ -67,7 +68,7 @@ for path in paths:
         for title in [doc.title.text,doc.h1.text,structured['name'],doc.select_one('[property="og:title"]')['content']]:
             assert str(total) in re.findall(r'\d+',title),path
         rosters[lang]=(roster,len({d['data-faction'] for d in cards}),len({d['data-element'] for d in cards}))
-assert set(rosters)==set(homes)==set(seal_pages)==set(press_pages)=={'fr','en','es','de'}
+assert set(rosters)==set(homes)==set(seal_pages)==set(press_pages)==languages
 for lang,(roster,factions,elements) in rosters.items():
     assert roster==rosters['fr'][0],lang
     exclusive={i for i,v in roster.items() if v=='0'}
@@ -81,7 +82,7 @@ for path,target,frag in links:
     assert frag in ids[target],(path,target,frag)
 for m in alternates.values():
     assert all(alternates[u]==m for u in m.values())
-assert len(alternates)==40
+assert len(alternates)==10*len(languages)
 print('OK',len(paths),'pages,',len(links),'anchors,',len(alternates),'localized pages')
 if len(sys.argv)==1:sys.exit(0)
 from playwright.sync_api import sync_playwright
@@ -94,6 +95,10 @@ with sync_playwright() as pw:
     if target=='offline':
         target=base
         def serve(route):
+            # No external calls in offline mode. The tracker has its own check_audience.py test.
+            if route.request.url == 'https://cdn.matomo.cloud/ixelia.matomo.cloud/matomo.js':
+                route.fulfill(status=200,content_type='application/javascript',body='')
+                return
             uri=urlparse(route.request.url)
             rel=uri.path[1:]+('index.html' if uri.path.endswith('/') else '')
             if uri.hostname=='herofall.net' and rel in assets:
@@ -150,6 +155,6 @@ with sync_playwright() as pw:
             other='en' if lang=='fr' else 'fr'
             tab.locator(f'[data-lang="{other}"]').click()
             assert tab.locator('.marque').get_attribute('href')==('/en/' if other=='en' else '/')
-    print('Browser errors',errors[:10])
+    print('Browser errors',len(errors),errors[:10])
     assert not errors
     b.close()
