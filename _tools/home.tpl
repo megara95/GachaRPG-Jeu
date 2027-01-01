@@ -24,7 +24,7 @@
       <ul class="gages">
         <li data-t="g1">Gratuit</li>
         <li data-t="g2">Sans publicité</li>
-        <li data-t="g3">Français, anglais, espagnol, allemand</li>
+        <li data-t="g3">{languages} langues</li>
       </ul>
     </div>
   </section>

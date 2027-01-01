@@ -12,7 +12,7 @@ TOOLS = Path(__file__).resolve().parent
 SITE = TOOLS.parent
 GAME = Path(sys.argv[1]).resolve()
 BASE = 'https://herofall.net'
-LANG = ['fr', 'en', 'es', 'de']
+LANG = ['fr', 'en', 'es', 'de', 'it', 'id', 'tr', 'pl']
 VIDEOS = dict(zip(LANG, ['l-sIUiL-JU8','GUpARBZVnY4','4DsXtuT1DXM','SjGQYaVDAPo']))
 PLAY = 'https://play.google.com/store/apps/details?id=fr.ixelia.herofall'
 CAP = dict(heroes='index', start='summon', team='team', seals='portal', boss='battle', events='arena', builds='battle', codes='guild_ranking', press='boss_fight')
@@ -36,7 +36,7 @@ def parts(file):
             block = blocks[line[2:]] = []
         elif line:
             columns = line.format_map(COUNTS).split('|')
-            assert len(columns) == (3 if file == 'pages.txt' else 1 if line.startswith('@') else 4)
+            assert len(columns) == (3 if file == 'pages.txt' else 1 if line.startswith('@') else len(LANG))
             block.append(columns)
     return blocks
 
@@ -112,7 +112,7 @@ class Edition:
     def __init__(self, lang):
         self.lang = lang
         self.n = LANG.index(lang)
-        self.video = 'https://www.youtube.com/watch?v='+VIDEOS[lang]
+        self.video = 'https://www.youtube.com/watch?v='+VIDEOS.get(lang, VIDEOS['en'])
         self.play = PLAY+'&hl='+lang
         self.po = {}
         if lang!='fr':
@@ -120,8 +120,8 @@ class Edition:
             self.po = {json.loads(a):json.loads(b) for a,b in re.findall(r'^msgid (".*")\nmsgstr (".*")',text,re.M)}
         self.names = {i:self.tr(h['name']) for i,h in HEROES.items()}
         self.wiki = self.url('heroes')
-        self.guides = self.pick('Guides|Guides|Guías|Ratgeber')
-        self.trailer = self.pick('Bande-annonce|Watch trailer|Ver tráiler|Trailer ansehen')
+        self.guides = self.pick('Guides|Guides|Guías|Ratgeber|Guide|Panduan|Rehberler|Poradniki')
+        self.trailer = self.pick('Bande-annonce|Watch trailer|Ver tráiler|Trailer ansehen|Trailer in inglese|Cuplikan bahasa Inggris|İngilizce fragman|Zwiastun po angielsku')
 
     def tr(self, term):
         return self.po.get(term) or term
@@ -155,7 +155,7 @@ class Edition:
                                    'publisher':{'@type':'Organization','name':'IXELIA'},
                                    'trailer':{'@type':'VideoObject','name':self.trailer+' – Herofall: Legends',
                                               'url':self.video,'thumbnailUrl':BASE+f'/img/cap/{self.lang}/battle.jpg',
-                                              'uploadDate':'2027-01-01','duration':'PT30S','inLanguage':self.lang}}
+                                              'uploadDate':'2027-01-01','duration':'PT30S','inLanguage':self.lang if self.lang in VIDEOS else 'en'}}
         return f'''<!doctype html>
 <html lang="{self.lang}">
 <head>
@@ -169,7 +169,7 @@ class Edition:
 <meta name="theme-color" content="#070b18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Herofall: Legends">
-<meta property="og:locale" content="{self.pick('fr_FR|en_US|es_ES|de_DE')}">
+<meta property="og:locale" content="{self.pick('fr_FR|en_US|es_ES|de_DE|it_IT|id_ID|tr_TR|pl_PL')}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{pic}">
@@ -191,7 +191,7 @@ class Edition:
             if self.lang!='fr':
                 tag.string = HOME[self.lang][token].format_map(COUNTS)
             if token=='e2':
-                tag.string = self.pick('Aucune publicité en jeu|No in-game ads|Sin anuncios en el juego|Keine Werbung im Spiel')
+                tag.string = self.pick('Aucune publicité en jeu|No in-game ads|Sin anuncios en el juego|Keine Werbung im Spiel|Nessuna pubblicità in gioco|Tanpa iklan dalam gim|Oyunda reklam yok|Gra bez reklam')
         for tag in soup.select('img'):
             tag['src'] = '/' + tag['src'].replace('/fr/',f'/{self.lang}/')
         soup.select_one('#grande')['alt'] = soup.select_one('#legende').string = soup.select_one('[data-voir="summon"] span').text
@@ -201,9 +201,9 @@ class Edition:
         soup.select_one('.marque')['href']=self.url('home')
         for a in soup.select('.pied nav a'):
             a['href']='/'+a['href']+'?lang='+self.lang
-        soup.select_one('.pied nav')['aria-label']=self.pick('Informations légales|Legal information|Información legal|Rechtliche Hinweise')
+        soup.select_one('.pied nav')['aria-label']=self.pick('Informations légales|Legal information|Información legal|Rechtliche Hinweise|Informazioni legali|Informasi hukum|Yasal bilgiler|Informacje prawne')
         nav = soup.select_one('.menu')
-        nav['aria-label']=self.pick('Navigation|Navigation|Navegación|Navigation')
+        nav['aria-label']=self.pick('Navigation|Navigation|Navegación|Navigation|Navigazione|Navigasi|Gezinme|Nawigacja')
         for a in nav.select('a'):
             a['href']=self.wiki if a['href']=='#heros' else self.url('home')+a['href']
         nav.append(soup.new_tag('a',href=self.url('home')+'#guides'))
@@ -214,6 +214,7 @@ class Edition:
         nav.insert_after(mobile)
         langs=soup.select_one('.langues')
         langs.clear()
+        langs['aria-label'] = self.tr('Langue')
         for lang in LANG:
             tag=soup.new_tag('a',href=route(key,lang),hreflang=lang,lang=lang)
             tag.string=lang.upper()
@@ -223,8 +224,8 @@ class Edition:
         return soup
 
     def tiles(self, current):
-        label=self.pick('Guides de jeu|Game guides|Guías de juego|Spielratgeber')
-        titles=self.pick('Explorer Herofall|Explore Herofall|Explora Herofall|Herofall entdecken')
+        label=self.pick('Guides de jeu|Game guides|Guías de juego|Spielratgeber|Guide di gioco|Panduan bermain|Oyun rehberleri|Poradniki do gry')
+        titles=self.pick('Explorer Herofall|Explore Herofall|Explora Herofall|Herofall entdecken|Esplora Herofall|Jelajahi Herofall|Herofall’u keşfet|Odkryj Herofall')
         blocks=[]
         for key,picture in CAP.items():
             if key==current:
@@ -245,7 +246,7 @@ class Edition:
                 "Le catalogue inclut les nouveaux héros de la mise à jour. Leur disponibilité dépend de la version installée."
                 "|This roster includes the new heroes from the update. Their availability depends on your installed game version."
                 "|El catálogo incluye los nuevos héroes de la actualización. Su disponibilidad depende de la versión instalada."
-                "|Diese Übersicht enthält die neuen Helden des Updates. Ihre Verfügbarkeit hängt von der installierten Spielversion ab.")
+                "|Diese Übersicht enthält die neuen Helden des Updates. Ihre Verfügbarkeit hängt von der installierten Spielversion ab.|Questo elenco include i nuovi eroi dell’aggiornamento, la cui disponibilità dipende dalla versione di gioco installata.|Daftar ini termasuk pahlawan baru dari pembaruan. Ketersediaan mereka tergantung pada versi permainan yang terpasang.|Bu liste güncellemeden gelen yeni kahramanları içerir. Bu kahramanların mevcutluğu oyun sürümüne bağlıdır.|Lista zawiera nowych bohaterów z aktualizacji, których dostępność zależy od zainstalowanej wersji gry.")
             notice=f'<p class="basis roster-note">{e(message)}</p>'
         if key=='home':
             if notice:
@@ -257,7 +258,7 @@ class Edition:
             main=str(soup.main)
         else:
             intro=PAGES[key][self.n][2]
-            back=self.pick('Accueil|Home|Inicio|Startseite')
+            back=self.pick('Accueil|Home|Inicio|Startseite|Home|Beranda|Ana sayfa|Start')
             nav=f'<nav class="crumb"><a href="{self.url("home")}">{back}</a> / <a href="{self.url("home")}#guides">{self.guides}</a></nav>'
             heading=f'<h1>{e(self.title(key))}</h1><p class="lead">{e(intro)}</p>'
             inner=self.codex() if key=='heroes' else self.article(key)
@@ -284,7 +285,7 @@ class Edition:
                 name=self.tr(labels[item['kind']])
             names.append(e(name))
         items=''.join(f'<li>{name}</li>' for name in names)
-        return f'<div id="events" data-period="{period}" data-start="{start}" data-now="{self.pick("En cours|Now|En curso|Aktuell")}"><ol>{items}</ol></div>'
+        return f'<div id="events" data-period="{period}" data-start="{start}" data-now="{self.pick("En cours|Now|En curso|Aktuell|Ora|Sekarang|Şimdi|Teraz")}"><ol>{items}</ol></div>'
 
     def article(self, key):
         p=self.pick
@@ -295,11 +296,11 @@ class Edition:
             body='<article class="story">'
         if key=='press':
             body+=f'<h2>Herofall: Legends</h2><p>'+p(
-                "RPG de collection au tour par tour édité par IXELIA sur Android. Formez une équipe de quatre parmi {total} héros pour explorer la campagne et combattre dans l’arène. Gratuit avec achats facultatifs. Disponible en français, anglais, espagnol et allemand.|A turn-based hero collection RPG published by IXELIA for Android. Assemble four of {total} heroes to explore the campaign and enter the arena. Free with optional purchases. Available in French, English, Spanish and German.|RPG de colección por turnos publicado por IXELIA para Android. Elige a cuatro de los {total} héroes para la campaña y la arena. Gratis con compras opcionales. Disponible en francés, inglés, español y alemán.|Ein rundenbasiertes Sammel-RPG von IXELIA für Android. Wähle vier von {total} Helden für die Kampagne und die Arena. Kostenlos mit optionalen Käufen. Verfügbar auf Französisch, Englisch, Spanisch und Deutsch.").format_map(COUNTS)+'</p>'
-            files={'/img/logo-titre.png':'Logo (PNG)','/img/keyart.jpg':p('Illustration|Key art|Ilustración|Titelbild')+' (JPG)','/img/icone.jpg':p('Icône|App icon|Icono|App-Symbol')+' (JPG)'}
+                "RPG de collection au tour par tour édité par IXELIA sur Android. Formez une équipe de quatre parmi {total} héros pour explorer la campagne et combattre dans l’arène. Gratuit avec achats facultatifs. Disponible en {languages} langues.|A turn-based hero collection RPG published by IXELIA for Android. Assemble four of {total} heroes to explore the campaign and enter the arena. Free with optional purchases. Available in {languages} languages.|RPG de colección por turnos publicado por IXELIA para Android. Elige a cuatro de los {total} héroes para la campaña y la arena. Gratis con compras opcionales. Disponible en {languages} idiomas.|Ein rundenbasiertes Sammel-RPG von IXELIA für Android. Wähle vier von {total} Helden für die Kampagne und die Arena. Kostenlos mit optionalen Käufen. Verfügbar in {languages} Sprachen.|GDR a turni di IXELIA per Android. Scegli quattro eroi su {total} per la campagna e l’arena. Gratis con acquisti facoltativi. Disponibile in {languages} lingue.|RPG berbasis giliran dari IXELIA untuk Android. Pilih empat dari {total} pahlawan untuk kampanye dan arena. Gratis dengan pembelian opsional. Tersedia dalam {languages} bahasa.|IXELIA tarafından Android için yayımlanan sıra tabanlı bir RPG. Sefer ve arena için {total} kahraman arasından dördünü seç. Oyun ücretsizdir ve isteğe bağlı satın alımlar içerir. {languages} dilde oynanabilir.|Turowe RPG wydane przez IXELIA na Androida. Wybierz czworo spośród {total} bohaterów do kampanii i walk na arenie. Gra bezpłatna z opcjonalnymi zakupami. Dostępna w {languages} językach.").format_map(COUNTS)+'</p>'
+            files={'/img/logo-titre.png':'Logo (PNG)','/img/keyart.jpg':p('Illustration|Key art|Ilustración|Titelbild|Illustrazione|Ilustrasi utama|Ana görsel|Grafika główna')+' (JPG)','/img/icone.jpg':p('Icône|App icon|Icono|App-Symbol|Icona dell’app|Ikon aplikasi|Uygulama simgesi|Ikona aplikacji')+' (JPG)'}
             body+=f'<p><a href="{self.video}">▶ {self.trailer} · YouTube</a></p><div class="downloads">'
             body+=''.join(f'<a download href="{path}">{label} ↓</a>' for path,label in files.items())+'</div>'
-            body+='<h2>'+p('Captures Android|Android screenshots|Capturas de Android|Android-Screenshots')+'</h2><div class="tiles">'
+            body+='<h2>'+p('Captures Android|Android screenshots|Capturas de Android|Android-Screenshots|Schermate Android|Tangkapan layar Android|Android ekran görüntüleri|Zrzuty ekranu z Androida')+'</h2><div class="tiles">'
             for b in self.base(key).select('[data-voir]'):
                 body+=f'<a download href="/img/cap/{self.lang}/{b["data-voir"]}.jpg">{b.img}<span>{e(b.span.text)} ↓</span></a>'
             return body+'</div></article>'
@@ -316,19 +317,19 @@ class Edition:
                 guild = [i for i in KNIGHTS if i in EXCLUSIVE]
                 other = [i for i in EXCLUSIVE if i not in story + guild]
                 for label, group in [
-                    (p('Fin du Fil rouge|Complete the Main Thread|Completa el Hilo conductor|Hauptquest abschließen'), story),
-                    (p('Marché de guilde|Guild Market|Mercado del gremio|Gildenmarkt'), guild),
-                    (p('Autres héros exclusifs|Other exclusive heroes|Otros héroes exclusivos|Weitere exklusive Helden'), other),
+                    (p('Fin du Fil rouge|Complete the Main Thread|Completa el Hilo conductor|Hauptquest abschließen|Completa la storia principale|Selesaikan kisah utama|Ana hikâyeyi tamamla|Ukończ główny wątek'), story),
+                    (p('Marché de guilde|Guild Market|Mercado del gremio|Gildenmarkt|Mercato di gilda|Pasar guild|Lonca pazarı|Targ gildii'), guild),
+                    (p('Autres héros exclusifs|Other exclusive heroes|Otros héroes exclusivos|Weitere exklusive Helden|Altri eroi esclusivi|Pahlawan eksklusif lain|Diğer özel kahramanlar|Inni unikatowi bohaterowie'), other),
                 ]:
                     if group:
                         body+=f'<h3>{e(label)}</h3>'+self.hero_links(group)
             elif line[0]=='@rates':
-                body+='<table><thead><tr><th>'+p('Sceau|Seal|Sello|Siegel')+'</th><th>3★</th><th>4★</th><th>5★</th></tr></thead><tbody>'
+                body+='<table><thead><tr><th>'+p('Sceau|Seal|Sello|Siegel|Sigillo|Segel|Mühür|Pieczęć')+'</th><th>3★</th><th>4★</th><th>5★</th></tr></thead><tbody>'
                 for seal, rates in [('Sceau de jade',[100,0,0]),("Sceau d'azur",[90,9,1]),('Sceau écarlate',[0,96,4])]:
                     body+='<tr><th scope="row">'+e(self.tr(seal))+'</th>'+''.join(f'<td>{x}%</td>' for x in rates)+'</tr>'
                 body+='</tbody></table>'
             elif line[0]=='@welcome':
-                jade,azure,gem,book,purple,gold=p('Jade|Jade|Jade|Jade'),p('Azur|Azure|Azur|Azur'),p('Gemmes|Gems|Gemas|Edelsteine'),p('Livre bleu|Blue book|Libro azul|Blaues Buch'),p('Livre violet|Purple book|Libro morado|Violettes Buch'),p('Or|Gold|Oro|Gold')
+                jade,azure,gem,book,purple,gold=p('Jade|Jade|Jade|Jade|Giada|Giok|Yeşim|Jadeit'),p('Azur|Azure|Azur|Azur|Azzurro|Biru|Mavi|Lazur'),p('Gemmes|Gems|Gemas|Edelsteine|Gemme|Permata|Mücevher|Klejnoty'),p('Livre bleu|Blue book|Libro azul|Blaues Buch|Libro blu|Buku biru|Mavi kitap|Niebieska księga'),p('Livre violet|Purple book|Libro morado|Violettes Buch|Libro viola|Buku ungu|Mor kitap|Fioletowa księga'),p('Or|Gold|Oro|Gold|Oro|Emas|Altın|Złoto')
                 items=[f'{jade} × 3',f'{gem} × 100',f'{azure} × 1 · {book}',f'{gold} × 10 000 · {jade} × 2',f'{azure} × 2',f'{gem} × 150 · {purple}',f'Séléné 4★ · {azure} × 2']
                 body+='<ol class="days">'+''.join(f'<li>{item}</li>' for item in items)+'</ol>'
             else:
@@ -343,8 +344,8 @@ class Edition:
         def bonus(k,v):
             name=stats.get(k.removesuffix('_pct'),'Taux CRIT')
             return f'{e(t(name))} +{v}'+('' if k=='spd' else '%')
-        labels={'element':p('Élément|Element|Elemento|Element'),'role':p('Rôle|Role|Rol|Rolle'),
-                'faction':p('Faction|Faction|Facción|Fraktion'),'stars':p('Rareté|Rarity|Rareza|Seltenheit')}
+        labels={'element':p('Élément|Element|Elemento|Element|Elemento|Elemen|Element|Żywioł'),'role':p('Rôle|Role|Rol|Rolle|Ruolo|Peran|Rol|Rola'),
+                'faction':p('Faction|Faction|Facción|Fraktion|Fazione|Faksi|Grup|Frakcja'),'stars':p('Rareté|Rarity|Rareza|Seltenheit|Rarità|Kelangkaan|Nadirlik|Rzadkość')}
         values={k:set() for k in labels}
         cards=[]
         for i in sorted(HEROES,key=lambda x:fold(self.names[x])):
@@ -357,7 +358,7 @@ class Edition:
             attrs+=' '+ ' '.join(f'data-{k}="{h[k]}"' for k in stats)
             aura=bonus(*next(iter(h['aura'].items())))
             details='<dl>'+''.join(f'<div><dt>{t(s)}</dt><dd>{h[k]}</dd></div>' for k,s in stats.items())+'</dl>'
-            details+='<p>'+p('Aura du chef|Leader aura|Aura de líder|Anführeraura')+f' · <b>{aura}</b></p>'
+            details+='<p>'+p('Aura du chef|Leader aura|Aura de líder|Anführeraura|Aura del capo|Aura pemimpin|Lider aurası|Aura lidera')+f' · <b>{aura}</b></p>'
             for sid in h['skills']:
                 skill=SKILLS[sid]
                 details+=f'<p><b>{e(t(skill["name"]))}</b> {e(t(skill["desc"]))}</p>'
@@ -365,30 +366,30 @@ class Edition:
                 if i not in b['heroes']:
                     continue
                 partners=', '.join(f'<a href="#{j}">{e(self.names[j])}</a>' for j in b['heroes'] if j!=i)
-                effect=bonus(b['stat'],len(b['heroes'])*5) if b['stat'] else p('Serment de guilde|Guild oath|Juramento de gremio|Gildenschwur')
+                effect=bonus(b['stat'],len(b['heroes'])*5) if b['stat'] else p('Serment de guilde|Guild oath|Juramento de gremio|Gildenschwur|Giuramento di gilda|Sumpah guild|Lonca yemini|Przysięga gildii')
                 details+=f'<p><b>{e(t(b["name"]))} · {effect}</b><br>{partners}</p>'
             if i in EXCLUSIVE:
-                details+=f'<p><a href="{self.url("seals")}">'+p('Héros exclusif|Exclusive hero|Héroe exclusivo|Exklusiver Held')+' →</a></p>'
+                details+=f'<p><a href="{self.url("seals")}">'+p('Héros exclusif|Exclusive hero|Héroe exclusivo|Exklusiver Held|Eroe esclusivo|Pahlawan eksklusif|Özel kahraman|Unikatowy bohater')+' →</a></p>'
             cards.append(f'''<details id="{i}" data-summonable="{int(i not in EXCLUSIVE)}" {attrs}><summary>
 <img src="/img/portraits/{i}.webp" alt="" width="76" height="76" loading="lazy">
 <span><strong>{name} <small>{props["stars"]}</small></strong>{e(props["element"])} · {e(props["role"])}<br>{e(props["faction"])}</span>
 </summary><div class="sheet">{details}<a href="#{i}"># {name}</a></div></details>''')
-        search=p('Nom ou compétence|Name or skill|Nombre o habilidad|Name oder Fähigkeit')
+        search=p('Nom ou compétence|Name or skill|Nombre o habilidad|Name oder Fähigkeit|Nome o abilità|Nama atau keahlian|Ad veya beceri|Imię lub umiejętność')
         form=f'<form hidden id="filters"><label>{search}<input type="search" placeholder="Brann" name="query"></label>'
         for k,label in labels.items():
             form+=f'<label>{label}<select name="{k}"><option value="">—</option>'+''.join(f'<option>{e(v)}</option>' for v in sorted(values[k]))+'</select></label>'
-        form+='<label>'+p('Tri|Sort|Orden|Sortierung')+'<select name="sort"><option value="">A–Z</option>'+''.join(f'<option value="{k}">{t(s)} ↓</option>' for k,s in stats.items())+'</select></label>'
-        group_label = p('Disponibilité|Availability|Disponibilidad|Verfügbarkeit')
-        all_label = p('Tous|All|Todos|Alle')
-        portal = p('Invocables|Summonable|Invocables|Beschwörbar')
-        unique = p('Exclusifs|Exclusive|Exclusivos|Exklusiv')
+        form+='<label>'+p('Tri|Sort|Orden|Sortierung|Ordina|Urutkan|Sırala|Sortuj')+'<select name="sort"><option value="">A–Z</option>'+''.join(f'<option value="{k}">{t(s)} ↓</option>' for k,s in stats.items())+'</select></label>'
+        group_label = p('Disponibilité|Availability|Disponibilidad|Verfügbarkeit|Disponibilità|Ketersediaan|Edinme|Dostępność')
+        all_label = p('Tous|All|Todos|Alle|Tutti|Semua|Tümü|Wszystkie')
+        portal = p('Invocables|Summonable|Invocables|Beschwörbar|Evocabili|Bisa dipanggil|Çağrılabilir|Do przywołania')
+        unique = p('Exclusifs|Exclusive|Exclusivos|Exklusiv|Esclusivi|Eksklusif|Özel|Unikatowi')
         form+=f'''<fieldset class="pool"><legend class="cache">{group_label}</legend>
 <label><input type="radio" name="summonable" value="" checked>{all_label} <b>{COUNTS['total']}</b></label>
 <label><input type="radio" name="summonable" value="1">{portal} <b>{COUNTS['summonable']}</b></label>
 <label><input type="radio" name="summonable" value="0">{unique} <b>{COUNTS['exclusive']}</b></label>
 </fieldset>'''
-        form+='<button type="reset">'+p('Effacer|Reset|Borrar|Zurücksetzen')+f'</button><output aria-live="polite">{len(HEROES)} / {len(HEROES)}</output></form>'
-        info=p('Les statistiques de base sont indiquées sans équipement. Le tri par statistique ne tient pas compte des compétences ni des liens.|Base stats exclude equipment. Sorting by a stat ignores skills and bonds.|Las estadísticas base no incluyen equipo. El orden por estadística no tiene en cuenta habilidades ni vínculos.|Die Grundwerte gelten ohne Ausrüstung. Die Sortierung berücksichtigt weder Fähigkeiten noch Verbindungen.')
+        form+='<button type="reset">'+p('Effacer|Reset|Borrar|Zurücksetzen|Ripristina|Atur ulang|Sıfırla|Resetuj')+f'</button><output aria-live="polite">{len(HEROES)} / {len(HEROES)}</output></form>'
+        info=p('Les statistiques de base sont indiquées sans équipement. Le tri par statistique ne tient pas compte des compétences ni des liens.|Base stats exclude equipment. Sorting by a stat ignores skills and bonds.|Las estadísticas base no incluyen equipo. El orden por estadística no tiene en cuenta habilidades ni vínculos.|Die Grundwerte gelten ohne Ausrüstung. Die Sortierung berücksichtigt weder Fähigkeiten noch Verbindungen.|Le statistiche di base escludono l’equipaggiamento. L’ordinamento non tiene conto di abilità e legami.|Statistik dasar tidak termasuk perlengkapan. Pengurutan mengabaikan keahlian dan ikatan.|Temel istatistiklere ekipman dâhil değildir. Sıralamada beceriler ve bağlar dikkate alınmaz.|Podstawowe statystyki nie obejmują sprzętu. Sortowanie pomija umiejętności i więzi.')
         return f'<p class="basis">{info}</p>'+form+'<div id="roster">'+'\n'.join(cards)+'</div>'
 
 

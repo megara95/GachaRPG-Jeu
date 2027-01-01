@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     with tab.expect_navigation():
         manage.click()
     expect(manage).to_have_text('Enable analytics')
-    for lang,label in [('fr','Activer'),('en','Enable'),('es','Activar'),('de','aktivieren')]:
+    for lang,label in [('fr','Activer'),('en','Enable'),('es','Activar'),('de','aktivieren'),('it','Attiva'),('id','Aktifkan'),('tr','Analizi aç'),('pl','Włącz')]:
         tab.goto(BASE + '/privacy/?lang=' + lang)
         assert label in manage.inner_text()
         expect(tab.locator('.audience')).to_have_count(0)
@@ -69,5 +69,5 @@ with sync_playwright() as pw:
     tab.wait_for_timeout(450)
     assert len(loads) == 2 and len(hits) == 3
     assert not errors, errors
-    print('OK: 4 languages, no banner, page view, Play link, opt-out and reactivation. No analytics sent.')
+    print('OK: 8 languages, no banner, page view, Play link, opt-out and reactivation. No analytics sent.')
     browser.close()

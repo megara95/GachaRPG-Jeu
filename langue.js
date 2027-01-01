@@ -1,8 +1,10 @@
-// Langue du site : boutons FR / EN / ES / DE, choix gardé sur l'appareil (aucun envoi).
-// Textes courts : le français est dans la page (data-t), l'anglais, l'espagnol et l'allemand viennent de COMMUN et du T de la page.
-// Textes longs (pages légales) : un bloc par langue (data-l) ; sans JavaScript, les quatre blocs se suivent.
+// Le choix de langue des pages légales reste sur l’appareil.
 (function () {
   const COMMUN = {
+    it: {"f_privacy": "Informativa sulla privacy", "f_terms": "Condizioni d’uso e di vendita", "f_delete": "Elimina il mio account", "f_legal": "Note legali", "retour": "Torna alla home"},
+    id: {"f_privacy": "Kebijakan privasi", "f_terms": "Ketentuan penggunaan dan penjualan", "f_delete": "Hapus akun saya", "f_legal": "Pemberitahuan hukum", "retour": "Kembali ke beranda"},
+    tr: {"f_privacy": "Gizlilik politikası", "f_terms": "Kullanım ve satış koşulları", "f_delete": "Hesabımı sil", "f_legal": "Yasal bildirim", "retour": "Ana sayfaya dön"},
+    pl: {"f_privacy": "Polityka prywatności", "f_terms": "Warunki korzystania i sprzedaży", "f_delete": "Usuń moje konto", "f_legal": "Informacje prawne", "retour": "Wróć na stronę główną"},
     en: {
       f_privacy: "Privacy policy", f_terms: "Terms of use and sale",
       f_delete: "Delete my account", f_legal: "Legal notice", retour: "Back to the home page"
@@ -51,7 +53,7 @@
 
   let choix = null;
   try { choix = localStorage.getItem("langue"); } catch (e) {}
-  const connues = ["fr", "en", "es", "de"], appareil = (navigator.language || "fr").slice(0, 2);
+  const connues = ["fr", ...Object.keys(COMMUN)], appareil = (navigator.language || "fr").slice(0, 2);
   const demandee = new URLSearchParams(location.search).get("lang");
   langue(connues.includes(demandee) ? demandee : connues.includes(choix) ? choix : connues.includes(appareil) ? appareil : "en");
 })();

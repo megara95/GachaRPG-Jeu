@@ -245,3 +245,16 @@ mark { background: #5a1f17; color: #ffd9d2; padding: 0 .25rem; border-radius: .2
   background:none; border:0; padding:.6rem 0;
 }
 .audience-manage:hover {color:var(--or)}
+
+/* Deux rangées de quatre langues sur les écrans étroits. */
+@media (max-width: 76rem) {
+  .haut .langues { display:grid; grid-template-columns:repeat(4,1fr); flex-shrink:0; border-radius:1rem; }
+  .haut .langues :is(a,button) { padding:.28rem .3rem; min-width:2.1rem; }
+  .haut .menu { gap:.7rem; margin-right:0; }
+}
+@media (max-width: 36rem) {
+  .haut .marque { font-size:0; gap:0; }
+  .haut { padding-inline:.55rem; gap:.3rem; }
+  .haut .langues :is(a,button) { min-width:1.9rem; }
+  .haut .mobile-guides { font-size:.8rem; }
+}
