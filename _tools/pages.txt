@@ -1,0 +1,50 @@
+# home
+|Herofall: Legends – RPG au tour par tour sur Android|Composez une équipe de quatre héros, découvrez les liens et affrontez le boss mondial. Consultez le wiki et les guides officiels de Herofall: Legends.
+|Herofall: Legends – Turn-based RPG for Android|Build a team of four heroes, unlock bonds and take on the world boss. Explore the official Herofall: Legends hero database and strategy guides.
+|Herofall: Legends – RPG por turnos para Android|Forma un equipo de cuatro héroes, activa sus vínculos y enfréntate al jefe mundial. Descubre la guía de héroes y las estrategias de Herofall: Legends.
+|Herofall: Legends – Rundenbasiertes RPG für Android|Stelle vier Helden auf, nutze ihre Verbindungen und fordere den Weltboss heraus. Entdecke das Heldenlexikon und die offiziellen Tipps für Herofall: Legends.
+# heroes
+heros|Wiki des 253 héros|Filtrez les héros par élément, rôle, faction ou rareté. Ouvrez une fiche pour consulter ses compétences, son aura de chef et ses liens.
+heroes|Wiki of all 253 heroes|Filter the roster by element, role, faction or rarity. Open a hero’s entry to check their skills, leader aura and bonds.
+heroes|Guía de los 253 héroes|Filtra por elemento, rol, facción o rareza. Abre la ficha de un héroe para ver sus habilidades, su aura de líder y sus vínculos.
+helden|Lexikon aller 253 Helden|Filtere nach Element, Rolle, Fraktion oder Seltenheit. Öffne einen Eintrag, um Fähigkeiten, Anführeraura und Verbindungen zu sehen.
+# start
+guides/debuter|Bien débuter et obtenir Séléné|Que faire la première semaine dans Herofall ? Voici comment récupérer les cadeaux de connexion, obtenir Séléné et utiliser un code de parrainage.
+guides/getting-started|Beginner’s guide to unlocking Séléné|Plan your first week in Herofall. Find out how to claim login rewards, unlock Séléné and use a friend’s referral code.
+guias/primeros-pasos|Primeros pasos para conseguir a Séléné|Aprovecha tu primera semana en Herofall. Aprende a recoger los regalos diarios, conseguir a Séléné y canjear el código de un amigo.
+ratgeber/einstieg|Einsteigertipps für deine erste Woche|So holst du in Herofall deine täglichen Belohnungen ab, schaltest Séléné frei und löst den Einladungscode eines Freundes ein.
+# team
+guides/equipe|Quelle équipe choisir en campagne ?|Brann, Ondine, Sylve et Lyra forment une équipe de départ équilibrée. Apprenez à changer de chef et à exploiter le lien Premiers compagnons.
+guides/team-building|How to build your first campaign team|Use Brann, Ondine, Sylve and Lyra to learn when to switch leaders, how First Companions works and which element to target.
+guias/equipo|Cómo formar tu primer equipo de campaña|Descubre cómo combinar a Brann, Ondine, Sylve y Lyra, cuándo cambiar de líder y qué ventaja te da el vínculo Primeros compañeros.
+ratgeber/team|Das erste Team für die Kampagne|So setzt du Brann, Ondine, Sylve und Lyra ein, wechselst den Anführer und nutzt die Verbindung Erste Gefährten.
+# seals
+guides/invocations|Invocations et taux des Sceaux|Comparez les chances des Sceaux de jade, d’azur et écarlates. Découvrez quand le Portail garantit un héros 5 étoiles et quels héros sont exclus.
+guides/summoning|Summon rates and the 5-star guarantee|Compare Jade, Azure and Scarlet Seals, learn how the Portal guarantees a 5-star hero and see which heroes cannot be summoned.
+guias/invocaciones|Invocaciones y probabilidades de los Sellos|Compara los Sellos de jade, de azur y escarlatas. Descubre cuándo el Portal garantiza un héroe de 5 estrellas y qué héroes quedan fuera.
+ratgeber/beschwoerung|Siegel und die 5-Sterne-Garantie|Vergleiche die Chancen von Jade-, Azur- und Scharlachsiegeln. Erfahre, wann das Portal fünf Sterne garantiert und welche Helden du dort nicht bekommst.
+# boss
+guides/boss-mondial|Boss mondial – L’Avaleur d’étoiles|Un plan pour les six premiers tours du boss mondial de Herofall. Neutralisez le Bras gardien, protégez le héros marqué et préparez la rupture.
+guides/world-boss|World boss guide – The Star Devourer|A turn-by-turn plan for the first six turns. Deal with the Guardian Arm, protect the marked hero and break the world boss before Cataclysm.
+guias/jefe-mundial|Jefe mundial – El Devorador de estrellas|Un plan para los seis primeros turnos. Destruye el Brazo guardián, protege al héroe marcado y rompe la defensa del jefe antes del Cataclismo.
+ratgeber/weltboss|Weltboss – Der Sternenverschlinger|Ein Plan für die ersten sechs Züge. Besiege den Wächterarm, rette den markierten Helden und brich den Weltboss vor dem Kataklysmus.
+# press
+presse|Espace presse et créateurs|Téléchargez le logo et les captures de Herofall: Legends, découvrez la bande-annonce de gameplay et retrouvez les informations du jeu Android.
+press|Press kit for creators and media|Download the Herofall: Legends logo and Android screenshots, watch the gameplay trailer and get the key facts about the game.
+prensa|Material de prensa y creadores|Descarga el logotipo y las capturas de Herofall: Legends, mira el tráiler de jugabilidad y consulta los datos del juego para Android.
+presse|Presse und Medien|Hier findest du Logo, Android-Screenshots und den Gameplay-Trailer von Herofall: Legends sowie die wichtigsten Informationen zum Spiel.
+# events
+evenements|Calendrier des événements et tournois|Consultez les prochaines rotations de trois jours, les horaires du boss mondial et le calcul des points d’arène et d’invocation.
+events|Event calendar and tournaments|Plan ahead with the three-day event rotation, world boss schedule and scoring rules for arena wins and summons.
+eventos|Calendario de eventos y torneos|Consulta las rotaciones de tres días, los horarios del jefe mundial y los puntos que consigues en la arena y al invocar.
+events|Eventkalender und Turniere|Plane die nächsten drei Tage mit dem Eventkalender, den Zeiten für den Weltboss und der Punktevergabe in der Arena und bei Beschwörungen.
+# codes
+guides/code-parrainage|Code de parrainage et gemmes|Où saisir un code Herofall et comment obtenir les 100 gemmes ? Retrouvez les conditions pour les nouveaux comptes et les récompenses du parrain.
+guides/referral-code|Referral codes and gems|Find where to enter a Herofall referral code for 100 gems, who is eligible and when the player who invited you gets their rewards.
+guias/codigo-invitacion|Código de invitación y gemas|Descubre dónde introducir el código de un amigo para recibir 100 gemas en Herofall y cuándo se entregan las recompensas por invitar.
+ratgeber/einladungscode|Einladungscode und Edelsteine|So löst du in Herofall den Code eines Freundes für 100 Edelsteine ein. Erfahre, welche Voraussetzungen gelten und wann die Belohnungen ankommen.
+# builds
+guides/compositions|Trois équipes pour la campagne et les boss|Choisissez quatre héros selon le combat. Comparez une équipe de départ, une équipe Feu et une équipe pour survivre au boss mondial.
+guides/team-comps|Three team comps for campaign and bosses|Pick four heroes for each fight. Compare an early campaign lineup, a Fire damage team and a world boss survival team.
+guias/composiciones|Tres equipos para campaña y jefes|Elige cuatro héroes según el combate. Compara un equipo inicial, uno de Fuego y otro para sobrevivir al jefe mundial.
+ratgeber/teamvorschlaege|Drei Teams für Kampagne und Bosse|Wähle vier Helden für deinen Kampf. Vergleiche ein Einsteigerteam, ein Feuerteam und ein Team für längere Kämpfe gegen den Weltboss.

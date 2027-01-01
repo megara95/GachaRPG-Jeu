@@ -28,6 +28,15 @@
     textes.forEach(e => { e.textContent = dico[e.dataset.t] || fr[e.dataset.t]; });
     document.querySelectorAll("[data-l]").forEach(e => { e.hidden = e.dataset.l !== l; });
     document.documentElement.lang = l;
+    document.querySelectorAll('a[href^="../"]').forEach(a => {
+      const url = new URL(a.href);
+      if (a.matches('.marque, [data-t="retour"]')) {
+        a.href = l === "fr" ? "/" : "/" + l + "/";
+      } else {
+        url.searchParams.set("lang", l);
+        a.href = url.href;
+      }
+    });
     // captures dans la langue choisie, puis la page ajuste sa vitrine
     document.querySelectorAll("img[data-cap]").forEach(i => { i.src = "img/cap/" + l + "/" + ("mini" in i.dataset ? "mini/" : "") + i.dataset.cap + ".jpg"; });
     document.dispatchEvent(new Event("langue"));
@@ -42,5 +51,6 @@
   let choix = null;
   try { choix = localStorage.getItem("langue"); } catch (e) {}
   const connues = ["fr", "en", "es", "de"], appareil = (navigator.language || "fr").slice(0, 2);
-  langue(connues.includes(choix) ? choix : connues.includes(appareil) ? appareil : "en");
+  const demandee = new URLSearchParams(location.search).get("lang");
+  langue(connues.includes(demandee) ? demandee : connues.includes(choix) ? choix : connues.includes(appareil) ? appareil : "en");
 })();
