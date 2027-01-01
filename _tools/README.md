@@ -25,6 +25,8 @@ python _tools/check.py offline
 python _tools/preview.py ../Herofall-apercu
 ```
 
+Pour présenter de nouveaux héros avant leur sortie, ajouter `--preview` à la commande de génération. Le bandeau de disponibilité disparaît à la prochaine génération normale. Conserver dans `_tools/version.txt` le tag de la dernière version publiée.
+
 Le dossier de prévisualisation doit être neuf. Son fichier index.html s’ouvre directement dans un navigateur. Seul le contenu du dépôt du site est destiné à la publication. Le dossier de prévisualisation est indépendant.
 
 ## Après la mise en ligne

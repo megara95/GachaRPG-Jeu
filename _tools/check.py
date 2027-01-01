@@ -47,7 +47,9 @@ for path in paths:
     lang=doc.html['lang']
     assert not re.search(r'\{(total|summonable|exclusive|factions|languages|elements)\}',src), path
     if doc.select_one('.chiffres'):
-        homes[lang]={tag['data-count']:int(tag.text) for tag in doc.select('dd[data-count]')}
+        homes[lang]={tag['data-count']:int(tag.text) for tag in doc.select('.chiffres dd[data-count]')}
+        summon_title=doc.select_one('h3[data-count="summonable"]')
+        homes[lang]['summonable']=int(re.search(r'\d+',summon_title.text)[0])
     if doc.select_one('.story table'):
         seal_pages[lang]=(doc.select('.story h2')[-1].text,
                           {a['href'].split('#')[1] for a in doc.select('.story .squad a')})
@@ -70,7 +72,7 @@ for lang,(roster,factions,elements) in rosters.items():
     assert roster==rosters['fr'][0],lang
     exclusive={i for i,v in roster.items() if v=='0'}
     available=len(roster)-len(exclusive)
-    assert homes[lang]==dict(summonable=available,factions=factions,elements=elements,languages=len(rosters)),lang
+    assert homes[lang]==dict(total=len(roster),summonable=available,factions=factions,elements=elements,languages=len(rosters)),lang
     title,linked=seal_pages[lang]
     assert linked==exclusive and sorted(map(int,re.findall(r'\d+',title)))==[available,len(roster)],lang
     assert str(len(roster)) in re.findall(r'\d+',press_pages[lang]),lang

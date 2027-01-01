@@ -30,6 +30,7 @@
 .lead,.basis {max-width:45rem;margin:0 auto 1rem;text-align:center;color:#c2cbe0;text-wrap:pretty}
 .lead {font-size:clamp(1.05rem,2vw,1.23rem)}
 .basis {color:var(--doux);font-size:.94rem}
+.roster-note {max-width:60rem; padding-inline:1rem; text-wrap:balance; color:var(--or-clair)}
 .story {max-width:46rem;margin:2.2rem auto 0;font-size:1.12rem;line-height:1.75}
 .cover {width:100%;border-radius:1rem;box-shadow:0 12px 50px #01061388;border:1px solid #f6dd8d40}
 .story h2 {text-align:left;color:var(--or-clair);font-size:clamp(1.5rem,3vw,2rem);margin:2.5rem 0 .75rem}

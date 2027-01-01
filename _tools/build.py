@@ -1,4 +1,4 @@
-"""Build the static site. python _tools/build.py PATH_TO_GAME (requires beautifulsoup4)."""
+"""Build the static site. python _tools/build.py PATH_TO_GAME [--preview] (requires beautifulsoup4)."""
 import json
 import re
 import shutil
@@ -191,8 +191,6 @@ class Edition:
                 tag.string = HOME[self.lang][token].format_map(COUNTS)
             if token=='e2':
                 tag.string = self.pick('Aucune publicité en jeu|No in-game ads|Sin anuncios en el juego|Keine Werbung im Spiel')
-            if token=='n1':
-                tag.string = self.pick('héros à invoquer|summonable heroes|héroes invocables|beschwörbare Helden')
         for tag in soup.select('img'):
             tag['src'] = '/' + tag['src'].replace('/fr/',f'/{self.lang}/')
         soup.select_one('#grande')['alt'] = soup.select_one('#legende').string = soup.select_one('[data-voir="summon"] span').text
@@ -240,7 +238,17 @@ class Edition:
 
     def render(self, key):
         soup=self.base(key)
+        notice=''
+        if '--preview' in sys.argv[2:] and key in ('home','heroes','seals','press'):
+            message=self.pick(
+                "Le catalogue inclut les nouveaux héros de la mise à jour. Leur disponibilité dépend de la version installée."
+                "|This roster includes the new heroes from the update. Their availability depends on your installed game version."
+                "|El catálogo incluye los nuevos héroes de la actualización. Su disponibilidad depende de la versión instalada."
+                "|Diese Übersicht enthält die neuen Helden des Updates. Ihre Verfügbarkeit hängt von der installierten Spielversion ab.")
+            notice=f'<p class="basis roster-note">{e(message)}</p>'
         if key=='home':
+            if notice:
+                soup.select_one('.chiffres').append(BeautifulSoup(notice,'html.parser'))
             soup.select_one('#jeu').insert_before(BeautifulSoup(self.tiles(key),'html.parser'))
             cta=f'<a class="trailer" href="{self.video}"><span aria-hidden="true">▶</span> {self.trailer}</a>'
             soup.select_one('.scene .boutons').append(BeautifulSoup(cta,'html.parser'))
@@ -252,7 +260,7 @@ class Edition:
             nav=f'<nav class="crumb"><a href="{self.url("home")}">{back}</a> / <a href="{self.url("home")}#guides">{self.guides}</a></nav>'
             heading=f'<h1>{e(self.title(key))}</h1><p class="lead">{e(intro)}</p>'
             inner=self.codex() if key=='heroes' else self.article(key)
-            main=f'<main><div class="large handbook">{nav}{heading}{inner}</div>{soup.select_one(".appel")}{self.tiles(key)}</main>'
+            main=f'<main><div class="large handbook">{nav}{heading}{notice}{inner}</div>{soup.select_one(".appel")}{self.tiles(key)}</main>'
         return f'{self.head(key)}\n{soup.header}\n{main}\n{soup.footer}\n</body>\n</html>'
 
 
