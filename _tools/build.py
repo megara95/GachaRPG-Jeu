@@ -13,7 +13,9 @@ SITE = TOOLS.parent
 GAME = Path(sys.argv[1]).resolve()
 BASE = 'https://herofall.net'
 LANG = ['fr', 'en', 'es', 'de', 'it', 'id', 'tr', 'pl']
-VIDEOS = dict(zip(LANG, ['l-sIUiL-JU8','GUpARBZVnY4','4DsXtuT1DXM','SjGQYaVDAPo']))
+VIDEOS = json.loads((TOOLS/'videos.json').read_text(encoding='utf-8'))
+assert set(VIDEOS)==set(LANG) and len({v['id'] for v in VIDEOS.values()})==len(LANG)
+assert all(re.fullmatch('[A-Za-z0-9_-]{11}',v['id']) for v in VIDEOS.values())
 PLAY = 'https://play.google.com/store/apps/details?id=fr.ixelia.herofall'
 CAP = dict(heroes='index', start='summon', team='team', seals='portal', boss='battle', events='arena', builds='battle', codes='guild_ranking', press='boss_fight')
 LEGAL = ['privacy', 'terms', 'legal', 'delete-account']
@@ -112,7 +114,7 @@ class Edition:
     def __init__(self, lang):
         self.lang = lang
         self.n = LANG.index(lang)
-        self.video = 'https://www.youtube.com/watch?v='+VIDEOS.get(lang, VIDEOS['en'])
+        self.video = 'https://www.youtube.com/watch?v='+VIDEOS[lang]['id']
         self.play = PLAY+'&hl='+lang
         self.po = {}
         if lang!='fr':
@@ -121,7 +123,7 @@ class Edition:
         self.names = {i:self.tr(h['name']) for i,h in HEROES.items()}
         self.wiki = self.url('heroes')
         self.guides = self.pick('Guides|Guides|Guías|Ratgeber|Guide|Panduan|Rehberler|Poradniki')
-        self.trailer = self.pick('Bande-annonce|Watch trailer|Ver tráiler|Trailer ansehen|Trailer in inglese|Cuplikan bahasa Inggris|İngilizce fragman|Zwiastun po angielsku')
+        self.trailer = VIDEOS[lang]['label']
 
     def tr(self, term):
         return self.po.get(term) or term
@@ -155,7 +157,7 @@ class Edition:
                                    'publisher':{'@type':'Organization','name':'IXELIA'},
                                    'trailer':{'@type':'VideoObject','name':self.trailer+' – Herofall: Legends',
                                               'url':self.video,'thumbnailUrl':BASE+f'/img/cap/{self.lang}/battle.jpg',
-                                              'uploadDate':'2027-01-01','duration':'PT30S','inLanguage':self.lang if self.lang in VIDEOS else 'en'}}
+                                              'uploadDate':VIDEOS[self.lang]['date'],'duration':'PT30S','inLanguage':self.lang}}
         return f'''<!doctype html>
 <html lang="{self.lang}">
 <head>

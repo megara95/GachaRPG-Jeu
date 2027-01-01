@@ -27,7 +27,7 @@ python _tools/preview.py ../Herofall-apercu
 
 Pour présenter de nouveaux héros avant leur sortie, ajouter `--preview` à la commande de génération. Le bandeau de disponibilité disparaît à la prochaine génération normale. Conserver dans `_tools/version.txt` le tag de la dernière version publiée.
 
-Les nouvelles langues utilisent la bande-annonce anglaise tant que leur vidéo locale n’est pas renseignée dans VIDEOS. Le libellé et la langue de la vidéo doivent correspondre à la bande-annonce retenue.
+Les huit bandes-annonces sont référencées dans `videos.json`. Pour chaque langue, renseigner l’identifiant YouTube, le libellé du lien et la date de publication. Régénérer le site pour synchroniser l’accueil, la page de presse et les données structurées.
 
 Le dossier de prévisualisation doit être neuf. Son fichier index.html s’ouvre directement dans un navigateur. Seul le contenu du dépôt du site est destiné à la publication. Le dossier de prévisualisation est indépendant.
 
