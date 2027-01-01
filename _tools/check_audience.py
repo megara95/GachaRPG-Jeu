@@ -39,14 +39,8 @@ with sync_playwright() as pw:
 
     context.route('**/*', route_request)
     manage = tab.locator('.audience-manage')
-    automatic = 'const automatic = true;' in (SITE/'audience.js').read_text(encoding="utf-8")
     tab.goto(BASE + '/en/?email=example#test')
     expect(tab.locator('.audience')).to_have_count(0)
-    if not automatic:
-        expect(manage).to_have_text('Enable analytics')
-        assert not loads and not hits
-        with tab.expect_navigation():
-            manage.click()
     expect(manage).to_have_text('Disable analytics')
     tab.wait_for_timeout(450)
     assert len(loads) == len(hits) == 1 and hits[0]['idsite'] == ['20'], hits

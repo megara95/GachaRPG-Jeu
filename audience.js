@@ -3,8 +3,6 @@
   if (location.origin !== "https://herofall.net") return;
 
   const key = "herofall.audience.v1";
-  // Activer après validation des réglages CNIL de HEROFALL dans Matomo Cloud.
-  const automatic = false;
   const labels = {
     fr: ["Désactiver la mesure d’audience", "Activer la mesure d’audience"],
     en: ["Disable analytics", "Enable analytics"],
@@ -16,7 +14,7 @@
     try {
       // Respecter aussi les refus déjà enregistrés par la version précédente.
       const saved = JSON.parse(localStorage.getItem(key));
-      return saved?.until > Date.now() ? saved.allowed === true : automatic;
+      return !(saved?.allowed === false && saved.until > Date.now());
     } catch { return false; }
   }
 
