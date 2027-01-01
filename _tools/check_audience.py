@@ -38,33 +38,19 @@ with sync_playwright() as pw:
         route.abort()
 
     context.route('**/*', route_request)
-    accept = tab.locator('.audience [value=yes]')
-    reject = tab.locator('.audience [value=no]')
     manage = tab.locator('.audience-manage')
-    for path,width in [('/',390),('/en/',1280),('/es/',320),('/de/',768)]:
-        tab.set_viewport_size(dict(width=width,height=820))
-        tab.goto(BASE + path)
-        for option in (accept,reject):
-            option.click(trial=True, timeout=2500)
-        assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    tab.set_viewport_size(dict(width=320,height=720))
-    for lang, label in [('fr','Accepter'),('en','Accept'),('es','Aceptar'),('de','Zustimmen')]:
-        tab.goto(BASE + '/privacy/?lang=' + lang)
-        expect(accept).to_have_text(label)
-        assert tab.locator('.audience a').get_attribute('href').endswith('#matomo-' + lang)
-        assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    tab.locator('[data-lang=es]').click()
-    expect(accept).to_have_text('Aceptar')
-    reject.click()
-    tab.goto(BASE + '/en/')
-    expect(accept).to_have_count(0)
-    assert not loads and not hits
-    manage.click()
-    with tab.expect_request(lambda r:r.url.startswith(TRACKER)):
-        accept.click()
-    tab.wait_for_timeout(300)
+    automatic = 'const automatic = true;' in (SITE/'audience.js').read_text(encoding="utf-8")
+    tab.goto(BASE + '/en/?email=example#test')
+    expect(tab.locator('.audience')).to_have_count(0)
+    if not automatic:
+        expect(manage).to_have_text('Enable analytics')
+        assert not loads and not hits
+        with tab.expect_navigation():
+            manage.click()
+    expect(manage).to_have_text('Disable analytics')
+    tab.wait_for_timeout(450)
     assert len(loads) == len(hits) == 1 and hits[0]['idsite'] == ['20'], hits
-    assert hits[0]['url'] == [BASE + '/en/']
+    assert hits[0]['url'] == [BASE + '/en/'] and 'res' not in hits[0]
     assert not any(c['name'].startswith('_pk_') for c in context.cookies())
     tab.evaluate("""() => {
       const link = document.querySelector('a[href^="https://play.google.com"]');
@@ -73,16 +59,21 @@ with sync_playwright() as pw:
     }""")
     tab.wait_for_timeout(700)
     assert len(hits) == 2 and hits[-1]['link'][0].startswith('https://play.google.com/'), hits
-    with tab.expect_request(lambda r:r.url.startswith(TRACKER)):
-        tab.goto(BASE + '/es/heroes/')
-    expect(accept).to_have_count(0)
-    assert len(hits) == 3 and hits[-1]['idsite'] == ['20']
-    manage.click()
     with tab.expect_navigation():
-        reject.click()
-    tab.goto(BASE + '/de/helden/')
-    expect(accept).to_have_count(0)
+        manage.click()
+    expect(manage).to_have_text('Enable analytics')
+    for lang,label in [('fr','Activer'),('en','Enable'),('es','Activar'),('de','aktivieren')]:
+        tab.goto(BASE + '/privacy/?lang=' + lang)
+        assert label in manage.inner_text()
+        expect(tab.locator('.audience')).to_have_count(0)
+        assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    tab.locator('[data-lang=es]').click()
+    expect(manage).to_have_text('Activar la medición de audiencia')
+    assert len(loads) == 1 and len(hits) == 2
+    with tab.expect_navigation():
+        manage.click()
+    tab.wait_for_timeout(450)
     assert len(loads) == 2 and len(hits) == 3
     assert not errors, errors
-    print('OK: 4 languages, opt-in, refusal, page views, Play link, withdrawal. No analytics sent.')
+    print('OK: 4 languages, no banner, page view, Play link, opt-out and reactivation. No analytics sent.')
     browser.close()

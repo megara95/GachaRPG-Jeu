@@ -31,9 +31,9 @@ Le dossier de prévisualisation doit être neuf. Son fichier index.html s’ouvr
 
 ## Matomo Cloud
 
-Le fichier `audience.js` est commun aux pages générées et aux quatre pages légales. Seule l’origine HTTPS de production active la mesure. Le script Matomo du site 20 se charge après acceptation, sans cookie de suivi. Le navigateur conserve le choix 180 jours. Le bouton du pied de page permet de le modifier.
+Le fichier `audience.js` est commun aux pages générées et aux quatre pages légales. Seule l’origine HTTPS de production active la mesure. Le site 20 utilise Matomo sans bandeau, sans cookie de suivi ni détection des caractéristiques du navigateur. Vérifier les réglages CNIL de cette propriété dans Matomo Cloud avant de passer en mode automatique. Le navigateur conserve le choix 180 jours. Le bouton du pied de page permet de le modifier.
 
-`python _tools/check_audience.py` teste le consentement, les traductions, les pages vues et le lien Google Play avec Chromium. Le test charge le vrai script du CDN et intercepte les requêtes vers le collecteur pour ne pas gonfler les statistiques.
+`python _tools/check_audience.py` teste le droit d’opposition, les traductions, les pages vues et le lien Google Play avec Chromium. Le test charge le vrai script du CDN et intercepte les requêtes vers le collecteur pour ne pas gonfler les statistiques.
 
 ## Après la mise en ligne
 
