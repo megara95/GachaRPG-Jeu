@@ -127,3 +127,21 @@
   .tiles img {border-radius:.5rem}
   .explore .tiles span::after {display:none}
 }
+#filters .pool {
+  display:flex; flex-wrap:wrap; gap:.45rem; grid-column:1/-1;
+  border:none; margin:0; padding:0; min-width:0;
+}
+#filters .pool label {
+  display:inline-flex; align-items:center; gap:.4rem; cursor:pointer;
+  padding:.45rem .7rem; border:1px solid var(--bord); border-radius:1.2rem;
+  font-weight:500; color:var(--doux); background:var(--nuit);
+}
+#filters .pool input {position:absolute; width:1px; min-height:0; height:1px; opacity:0; padding:0}
+#filters .pool label:has(:checked) {border-color:var(--or); color:var(--or-clair)}
+#filters .pool label:focus-within {outline:2px solid var(--or); outline-offset:2px}
+#filters .pool b {font-variant-numeric:tabular-nums; color:var(--texte)}
+@media(min-width:66.01rem) {
+  #filters .pool {grid-column:1/5; align-self:center}
+  #filters output {grid-column:6;grid-row:2}
+  #filters button {grid-column:5;grid-row:2;margin:0}
+}

@@ -31,10 +31,10 @@
 
   <section class="chiffres" aria-label="Herofall: Legends">
     <dl>
-      <div><dt data-t="n1">héros à rallier</dt><dd>249</dd></div>
-      <div><dt data-t="n2">factions</dt><dd>8</dd></div>
-      <div><dt data-t="n3">éléments</dt><dd>5</dd></div>
-      <div><dt data-t="n4">langues</dt><dd>4</dd></div>
+      <div><dt data-t="n1">héros à rallier</dt><dd data-count="summonable">{summonable}</dd></div>
+      <div><dt data-t="n2">factions</dt><dd data-count="factions">{factions}</dd></div>
+      <div><dt data-t="n3">éléments</dt><dd data-count="elements">{elements}</dd></div>
+      <div><dt data-t="n4">langues</dt><dd data-count="languages">{languages}</dd></div>
     </dl>
   </section>
 
@@ -43,9 +43,9 @@
     <h2 id="t-atouts" data-t="h_atouts">Ce qui vous attend</h2>
     <div class="filet" aria-hidden="true"><i></i></div>
     <ul class="atouts">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4.5 16 3 7l5.5 4.5L12 5l3.5 6.5L21 7l-1.5 9z"/></svg><h3 data-t="a1t">249 héros à collectionner</h3><p data-t="a1p">Brisez des Sceaux pour recruter des héros de 3 à 5 étoiles. Les taux sont affichés avant chaque invocation.</p></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 9 9M4 4v3M4 4h3M11 15l2-2 2 2-2 2zM15.5 17.5 19 21M20 4l-9 9M20 4v3M20 4h-3M8.5 17.5 5 21"/></svg><h3 data-t="a2t">Des combats au tour par tour</h3><p data-t="a2p">Cinq éléments qui se répondent, des compétences à enchaîner, une équipe à composer selon l'adversaire.</p></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 4.8-3.3 7.8-8 9-4.7-1.2-8-4.2-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3 data-t="a3t">8 factions</h3><p data-t="a3p">Chaque faction a ses héros et sa tour à gravir.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4.5 16 3 7l5.5 4.5L12 5l3.5 6.5L21 7l-1.5 9z"/></svg><h3 data-t="a1t">{summonable} héros à invoquer</h3><p data-t="a1p">Brisez des Sceaux pour recruter des héros de 3 à 5 étoiles. Les taux sont affichés avant chaque invocation.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 9 9M4 4v3M4 4h3M11 15l2-2 2 2-2 2zM15.5 17.5 19 21M20 4l-9 9M20 4v3M20 4h-3M8.5 17.5 5 21"/></svg><h3 data-t="a2t">Des combats au tour par tour</h3><p data-t="a2p">{elements} éléments qui se répondent, des compétences à enchaîner, une équipe à composer selon l'adversaire.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 4.8-3.3 7.8-8 9-4.7-1.2-8-4.2-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3 data-t="a3t">{factions} factions</h3><p data-t="a3p">Chaque faction a ses héros et sa tour à gravir.</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9h3V6h3v3h4V6h3v3h3v12zM10 21v-5a2 2 0 0 1 4 0v5"/></svg><h3 data-t="a4t">Des guildes</h3><p data-t="a4p">Boss de clan, guerre de guildes et marché réservé aux membres.</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 2.6 1.4 4 3.7 4M16 6h3.5c0 2.6-1.4 4-3.7 4M12 13v4M8.5 20h7M10 17h4"/></svg><h3 data-t="a5t">Une arène</h3><p data-t="a5p">Affrontez les équipes des autres joueurs et grimpez de ligue en ligue.</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.660 0l3-3A4 4 0 0 0 13 5.340l-1 1M14 10a4 4 0 0 0-5.660 0l-3 3A4 4 0 0 0 11 18.660l1-1"/></svg><h3 data-t="a6t">Votre progression vous suit</h3><p data-t="a6p">Liez votre compte Google ou une adresse e-mail pour retrouver votre partie sur un autre appareil.</p></li>

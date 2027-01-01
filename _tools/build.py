@@ -35,15 +35,12 @@ def parts(file):
         if line.startswith('# '):
             block = blocks[line[2:]] = []
         elif line:
-            columns = line.split('|')
+            columns = line.format_map(COUNTS).split('|')
             assert len(columns) == (3 if file == 'pages.txt' else 1 if line.startswith('@') else 4)
             block.append(columns)
     return blocks
 
 
-PAGES = parts('pages.txt')
-GUIDES = parts('guides.txt')
-HOME = json.loads(read(TOOLS/'home.json'))
 SOURCE = read(GAME/'scripts/data/hero_db.gd')
 
 
@@ -51,7 +48,8 @@ def data(key, source=SOURCE):
     start = source.split('const '+key+' := ', 1)[1]
     end = {'[':']', '{':'}'}[start[0]]
     block = start.split('\n'+end, 1)[0] + end
-    block = re.sub(r'(?m)^\s*#.*', '', block)
+    # Ignore GDScript comments, including trailing comments, without touching strings.
+    block = re.sub(r'"(?:\\.|[^"\\])*"|#[^\n]*', lambda m: '' if m[0].startswith('#') else m[0], block)
     block = re.sub(r'Color\([0-9., ]+\)', 'null', block)
     return json.loads(re.sub(r',\s*([\]}])', r'\1', block))
 
@@ -59,10 +57,37 @@ def data(key, source=SOURCE):
 HEROES = data('HEROES')
 SKILLS = data('SKILLS')
 BONDS = data('BONDS', read(GAME/'scripts/data/bond_db.gd'))
-FACTION = {i:f['name'] for f in data('FACTIONS') for i in f['heroes']}
-EXCLUSIVE = [i for i,h in HEROES.items() if h.get('exclusive')]
-assert len(HEROES) == 253 and set(EXCLUSIVE) == {'veilla','aldric','maelis','vaelor'}
-assert HEROES.keys() == FACTION.keys()
+FACTIONS = data('FACTIONS')
+FACTION = {i:f['name'] for f in FACTIONS for i in f['heroes']}
+if (not HEROES or HEROES.keys() != FACTION.keys()
+        or len(FACTION) != sum(len(f['heroes']) for f in FACTIONS)):
+    raise ValueError('Chaque héros doit appartenir à une et une seule faction.')
+
+
+def constant(file, key):
+    source = read(GAME / 'scripts/data' / file)
+    value = re.search(rf'(?m)^const\s+{key}\s*:=\s*(.+)$', source)
+    if not value:
+        raise ValueError(f'{key} introuvable dans {file}')
+    return json.JSONDecoder().raw_decode(value[1])[0]
+
+
+# Same rule as HeroDB.is_exclusive(), including StoryDB.FINAL_HERO even
+# if the story reward has no explicit "exclusive" flag.
+FINAL = constant('story_db.gd', 'FINAL_HERO')
+KNIGHTS = constant('guild_db.gd', 'KNIGHTS')['ids']
+EXCLUSIVE = [i for i,h in HEROES.items() if h.get('exclusive', False) or i == FINAL]
+if FINAL and FINAL not in HEROES:
+    raise ValueError('Récompense du Fil rouge absente du catalogue')
+COUNTS = dict(total=len(HEROES), summonable=len(HEROES)-len(EXCLUSIVE), exclusive=len(EXCLUSIVE),
+              factions=len(FACTIONS), elements=len({h['element'] for h in HEROES.values()}),
+              languages=len(LANG))
+PAGES = parts('pages.txt')
+GUIDES = parts('guides.txt')
+HOME = json.loads(read(TOOLS/'home.json'))
+TEMPLATE = read(TOOLS/'home.tpl')
+print('Catalogue', COUNTS)
+
 portrait_dir = SITE/'img/portraits'
 portrait_dir.mkdir(exist_ok=True)
 for hero in HEROES:
@@ -159,17 +184,15 @@ class Edition:
 <body>'''
 
     def base(self, key):
-        soup = BeautifulSoup(read(TOOLS/'home.tpl'),'html.parser')
+        soup = BeautifulSoup(TEMPLATE.format_map(COUNTS),'html.parser')
         for tag in soup.select('[data-t]'):
             token = tag.attrs.pop('data-t')
             if self.lang!='fr':
-                tag.string = HOME[self.lang][token]
+                tag.string = HOME[self.lang][token].format_map(COUNTS)
             if token=='e2':
                 tag.string = self.pick('Aucune publicité en jeu|No in-game ads|Sin anuncios en el juego|Keine Werbung im Spiel')
             if token=='n1':
                 tag.string = self.pick('héros à invoquer|summonable heroes|héroes invocables|beschwörbare Helden')
-            if token=='a1t':
-                tag.string=self.pick('249 héros à invoquer|249 summonable heroes|249 héroes invocables|249 beschwörbare Helden')
         for tag in soup.select('img'):
             tag['src'] = '/' + tag['src'].replace('/fr/',f'/{self.lang}/')
         soup.select_one('#grande')['alt'] = soup.select_one('#legende').string = soup.select_one('[data-voir="summon"] span').text
@@ -263,7 +286,7 @@ class Edition:
             body='<article class="story">'
         if key=='press':
             body+=f'<h2>Herofall: Legends</h2><p>'+p(
-                "RPG de collection au tour par tour édité par IXELIA sur Android. Formez une équipe de quatre parmi 253 héros pour explorer la campagne et combattre dans l’arène. Gratuit avec achats facultatifs. Disponible en français, anglais, espagnol et allemand.|A turn-based hero collection RPG published by IXELIA for Android. Assemble four of 253 heroes to explore the campaign and enter the arena. Free with optional purchases. Available in French, English, Spanish and German.|RPG de colección por turnos publicado por IXELIA para Android. Elige a cuatro de los 253 héroes para la campaña y la arena. Gratis con compras opcionales. Disponible en francés, inglés, español y alemán.|Ein rundenbasiertes Sammel-RPG von IXELIA für Android. Wähle vier von 253 Helden für die Kampagne und die Arena. Kostenlos mit optionalen Käufen. Verfügbar auf Französisch, Englisch, Spanisch und Deutsch.")+'</p>'
+                "RPG de collection au tour par tour édité par IXELIA sur Android. Formez une équipe de quatre parmi {total} héros pour explorer la campagne et combattre dans l’arène. Gratuit avec achats facultatifs. Disponible en français, anglais, espagnol et allemand.|A turn-based hero collection RPG published by IXELIA for Android. Assemble four of {total} heroes to explore the campaign and enter the arena. Free with optional purchases. Available in French, English, Spanish and German.|RPG de colección por turnos publicado por IXELIA para Android. Elige a cuatro de los {total} héroes para la campaña y la arena. Gratis con compras opcionales. Disponible en francés, inglés, español y alemán.|Ein rundenbasiertes Sammel-RPG von IXELIA für Android. Wähle vier von {total} Helden für die Kampagne und die Arena. Kostenlos mit optionalen Käufen. Verfügbar auf Französisch, Englisch, Spanisch und Deutsch.").format_map(COUNTS)+'</p>'
             files={'/img/logo-titre.png':'Logo (PNG)','/img/keyart.jpg':p('Illustration|Key art|Ilustración|Titelbild')+' (JPG)','/img/icone.jpg':p('Icône|App icon|Icono|App-Symbol')+' (JPG)'}
             body+=f'<p><a href="{self.video}">▶ {self.trailer} · YouTube</a></p><div class="downloads">'
             body+=''.join(f'<a download href="{path}">{label} ↓</a>' for path,label in files.items())+'</div>'
@@ -279,6 +302,17 @@ class Edition:
                 heading=not heading
             elif line[0]=='@calendar':
                 body+=self.calendar()
+            elif line[0]=='@exclusive':
+                story = [FINAL] if FINAL else []
+                guild = [i for i in KNIGHTS if i in EXCLUSIVE]
+                other = [i for i in EXCLUSIVE if i not in story + guild]
+                for label, group in [
+                    (p('Fin du Fil rouge|Complete the Main Thread|Completa el Hilo conductor|Hauptquest abschließen'), story),
+                    (p('Marché de guilde|Guild Market|Mercado del gremio|Gildenmarkt'), guild),
+                    (p('Autres héros exclusifs|Other exclusive heroes|Otros héroes exclusivos|Weitere exklusive Helden'), other),
+                ]:
+                    if group:
+                        body+=f'<h3>{e(label)}</h3>'+self.hero_links(group)
             elif line[0]=='@rates':
                 body+='<table><thead><tr><th>'+p('Sceau|Seal|Sello|Siegel')+'</th><th>3★</th><th>4★</th><th>5★</th></tr></thead><tbody>'
                 for seal, rates in [('Sceau de jade',[100,0,0]),("Sceau d'azur",[90,9,1]),('Sceau écarlate',[0,96,4])]:
@@ -289,7 +323,7 @@ class Edition:
                 items=[f'{jade} × 3',f'{gem} × 100',f'{azure} × 1 · {book}',f'{gold} × 10 000 · {jade} × 2',f'{azure} × 2',f'{gem} × 150 · {purple}',f'Séléné 4★ · {azure} × 2']
                 body+='<ol class="days">'+''.join(f'<li>{item}</li>' for item in items)+'</ol>'
             else:
-                body+=self.hero_links({'@fire':['pyra','ignis','ondine','sylve'],'@survive':['marea','sylve','ignis','selene'],'@selene':['selene','lyra'],'@exclusive':EXCLUSIVE,'@starters':['brann','ondine','sylve','lyra']}[line[0]])
+                body+=self.hero_links({'@fire':['pyra','ignis','ondine','sylve'],'@survive':['marea','sylve','ignis','selene'],'@selene':['selene','lyra'],'@starters':['brann','ondine','sylve','lyra']}[line[0]])
         assert heading
         related={'boss':'events','codes':'start','start':'codes','team':'builds','builds':'team','events':'boss','seals':'heroes'}[key]
         return body+f'<p><a href="{self.url(related)}">{e(self.title(related))} →</a></p></article>'
@@ -326,7 +360,7 @@ class Edition:
                 details+=f'<p><b>{e(t(b["name"]))} · {effect}</b><br>{partners}</p>'
             if i in EXCLUSIVE:
                 details+=f'<p><a href="{self.url("seals")}">'+p('Héros exclusif|Exclusive hero|Héroe exclusivo|Exklusiver Held')+' →</a></p>'
-            cards.append(f'''<details id="{i}" {attrs}><summary>
+            cards.append(f'''<details id="{i}" data-summonable="{int(i not in EXCLUSIVE)}" {attrs}><summary>
 <img src="/img/portraits/{i}.webp" alt="" width="76" height="76" loading="lazy">
 <span><strong>{name} <small>{props["stars"]}</small></strong>{e(props["element"])} · {e(props["role"])}<br>{e(props["faction"])}</span>
 </summary><div class="sheet">{details}<a href="#{i}"># {name}</a></div></details>''')
@@ -335,7 +369,16 @@ class Edition:
         for k,label in labels.items():
             form+=f'<label>{label}<select name="{k}"><option value="">—</option>'+''.join(f'<option>{e(v)}</option>' for v in sorted(values[k]))+'</select></label>'
         form+='<label>'+p('Tri|Sort|Orden|Sortierung')+'<select name="sort"><option value="">A–Z</option>'+''.join(f'<option value="{k}">{t(s)} ↓</option>' for k,s in stats.items())+'</select></label>'
-        form+='<button type="reset">'+p('Effacer|Reset|Borrar|Zurücksetzen')+'</button><output aria-live="polite"></output></form>'
+        group_label = p('Disponibilité|Availability|Disponibilidad|Verfügbarkeit')
+        all_label = p('Tous|All|Todos|Alle')
+        portal = p('Invocables|Summonable|Invocables|Beschwörbar')
+        unique = p('Exclusifs|Exclusive|Exclusivos|Exklusiv')
+        form+=f'''<fieldset class="pool"><legend class="cache">{group_label}</legend>
+<label><input type="radio" name="summonable" value="" checked>{all_label} <b>{COUNTS['total']}</b></label>
+<label><input type="radio" name="summonable" value="1">{portal} <b>{COUNTS['summonable']}</b></label>
+<label><input type="radio" name="summonable" value="0">{unique} <b>{COUNTS['exclusive']}</b></label>
+</fieldset>'''
+        form+='<button type="reset">'+p('Effacer|Reset|Borrar|Zurücksetzen')+f'</button><output aria-live="polite">{len(HEROES)} / {len(HEROES)}</output></form>'
         info=p('Les statistiques de base sont indiquées sans équipement. Le tri par statistique ne tient pas compte des compétences ni des liens.|Base stats exclude equipment. Sorting by a stat ignores skills and bonds.|Las estadísticas base no incluyen equipo. El orden por estadística no tiene en cuenta habilidades ni vínculos.|Die Grundwerte gelten ohne Ausrüstung. Die Sortierung berücksichtigt weder Fähigkeiten noch Verbindungen.')
         return f'<p class="basis">{info}</p>'+form+'<div id="roster">'+'\n'.join(cards)+'</div>'
 

@@ -14,6 +14,10 @@ titles=set()
 links=[]
 ids={}
 alternates={}
+rosters={}
+homes={}
+seal_pages={}
+press_pages={}
 for path in paths:
     file=SITE/(path[1:]+'index.html')
     src=file.read_text(encoding='utf-8')
@@ -40,9 +44,37 @@ for path in paths:
     assert sorted(alt)==['de','en','es','fr','x-default']
     assert alt[doc.html['lang']]==base+path
     alternates[base+path]=alt
+    lang=doc.html['lang']
+    assert not re.search(r'\{(total|summonable|exclusive|factions|languages|elements)\}',src), path
+    if doc.select_one('.chiffres'):
+        homes[lang]={tag['data-count']:int(tag.text) for tag in doc.select('dd[data-count]')}
+    if doc.select_one('.story table'):
+        seal_pages[lang]=(doc.select('.story h2')[-1].text,
+                          {a['href'].split('#')[1] for a in doc.select('.story .squad a')})
+    if doc.select_one('.downloads'):
+        press_pages[lang]=doc.select_one('.story p').text
     if doc.select_one('#roster'):
-        assert len(doc.select('details'))==253
-        assert all(len(d.select('.sheet p'))>=4 for d in doc.select('details'))
+        cards=doc.select('#roster > details')
+        assert cards and len(cards)==len({d['id'] for d in cards}),path
+        assert all(d['data-summonable'] in ('1','0') and d.select('.sheet p') for d in cards)
+        roster={d['id']:d['data-summonable'] for d in cards}
+        total=len(cards)
+        available=sum(v=='1' for v in roster.values())
+        assert [int(b.text) for b in doc.select('.pool b')]==[total,available,total-available],path
+        assert doc.select_one('#filters output').text==f'{total} / {total}',path
+        for title in [doc.title.text,doc.h1.text,structured['name'],doc.select_one('[property="og:title"]')['content']]:
+            assert str(total) in re.findall(r'\d+',title),path
+        rosters[lang]=(roster,len({d['data-faction'] for d in cards}),len({d['data-element'] for d in cards}))
+assert set(rosters)==set(homes)==set(seal_pages)==set(press_pages)=={'fr','en','es','de'}
+for lang,(roster,factions,elements) in rosters.items():
+    assert roster==rosters['fr'][0],lang
+    exclusive={i for i,v in roster.items() if v=='0'}
+    available=len(roster)-len(exclusive)
+    assert homes[lang]==dict(summonable=available,factions=factions,elements=elements,languages=len(rosters)),lang
+    title,linked=seal_pages[lang]
+    assert linked==exclusive and sorted(map(int,re.findall(r'\d+',title)))==[available,len(roster)],lang
+    assert str(len(roster)) in re.findall(r'\d+',press_pages[lang]),lang
+print('Wiki OK',len(rosters),'languages,',len(roster),'heroes,',available,'summonable')
 for path,target,frag in links:
     assert frag in ids[target],(path,target,frag)
 for m in alternates.values():
@@ -90,7 +122,12 @@ with sync_playwright() as pw:
                 tab.reload()
                 assert 'Nyxara' in tab.locator('#events section').first.inner_text()
         if tab.locator('#roster').count():
-            tab.locator('input').fill('selene')
+            total=len(roster)
+            for value,expected in [('0',len(exclusive)),('1',available),('',total)]:
+                tab.locator(f'.pool label:has(input[value="{value}"])').click()
+                assert tab.locator('output').inner_text()==f'{expected} / {total}'
+                assert tab.locator('#roster details:visible').count()==expected
+            tab.locator('input[name=query]').fill('selene')
             assert tab.locator('#selene').is_visible()
             tab.locator('button[type=reset]').click()
             tab.locator('select[name=stars]').select_option('5★')

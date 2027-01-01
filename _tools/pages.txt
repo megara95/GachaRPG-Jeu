@@ -4,10 +4,10 @@
 |Herofall: Legends – RPG por turnos para Android|Forma un equipo de cuatro héroes, activa sus vínculos y enfréntate al jefe mundial. Descubre la guía de héroes y las estrategias de Herofall: Legends.
 |Herofall: Legends – Rundenbasiertes RPG für Android|Stelle vier Helden auf, nutze ihre Verbindungen und fordere den Weltboss heraus. Entdecke das Heldenlexikon und die offiziellen Tipps für Herofall: Legends.
 # heroes
-heros|Wiki des 253 héros|Filtrez les héros par élément, rôle, faction ou rareté. Ouvrez une fiche pour consulter ses compétences, son aura de chef et ses liens.
-heroes|Wiki of all 253 heroes|Filter the roster by element, role, faction or rarity. Open a hero’s entry to check their skills, leader aura and bonds.
-heroes|Guía de los 253 héroes|Filtra por elemento, rol, facción o rareza. Abre la ficha de un héroe para ver sus habilidades, su aura de líder y sus vínculos.
-helden|Lexikon aller 253 Helden|Filtere nach Element, Rolle, Fraktion oder Seltenheit. Öffne einen Eintrag, um Fähigkeiten, Anführeraura und Verbindungen zu sehen.
+heros|Wiki des {total} héros|Filtrez les héros par élément, rôle, faction ou rareté. Ouvrez une fiche pour consulter ses compétences, son aura de chef et ses liens.
+heroes|Wiki of all {total} heroes|Filter the roster by element, role, faction or rarity. Open a hero’s entry to check their skills, leader aura and bonds.
+heroes|Guía de los {total} héroes|Filtra por elemento, rol, facción o rareza. Abre la ficha de un héroe para ver sus habilidades, su aura de líder y sus vínculos.
+helden|Lexikon aller {total} Helden|Filtere nach Element, Rolle, Fraktion oder Seltenheit. Öffne einen Eintrag, um Fähigkeiten, Anführeraura und Verbindungen zu sehen.
 # start
 guides/debuter|Bien débuter et obtenir Séléné|Que faire la première semaine dans Herofall ? Voici comment récupérer les cadeaux de connexion, obtenir Séléné et utiliser un code de parrainage.
 guides/getting-started|Beginner’s guide to unlocking Séléné|Plan your first week in Herofall. Find out how to claim login rewards, unlock Séléné and use a friend’s referral code.

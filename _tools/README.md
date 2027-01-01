@@ -8,6 +8,12 @@ Modifier home.tpl et home.json pour la présentation, pages.txt pour les adresse
 
 Après une modification des récompenses, des règles de combat ou du calendrier, relire les guides et vérifier les données chiffrées. Le calendrier calcule les périodes avec l’horloge de l’appareil et la rotation de la version utilisée pour générer le site. Il ne consulte pas le serveur. Le changement de période est testé à 23 h UTC.
 
+## Compteurs du wiki
+
+Le générateur lit le catalogue du jeu, ses traductions et les portraits de la version choisie. Il applique la règle du Portail pour les exclusivités, y compris le héros final de l’histoire. Les compteurs de l’accueil, les titres et métadonnées, les filtres du wiki, le guide des invocations et le texte de presse utilisent ces mêmes données. Aucun total de héros à modifier à la main.
+
+Générer depuis la version publiée du jeu. Avant de mettre en ligne, vérifier les quatre langues avec check.py. Le contrôle compare les identifiants des fiches, les catégories d’invocation et les chiffres annoncés sur le site.
+
 ## Générer et tester
 
 Python 3.10+ avec beautifulsoup4. Les tests de navigateur demandent aussi playwright et Chromium. CHROMIUM peut désigner un exécutable local.
