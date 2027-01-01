@@ -142,8 +142,12 @@ with sync_playwright() as pw:
             assert 'battle.jpg' in tab.locator('#grande').get_attribute('src')
             lang=tab.locator('html').get_attribute('lang')
             tab.locator('footer a[href*="privacy"]').click()
+            tab.wait_for_url('**/privacy/?lang='+lang,wait_until='load')
             assert tab.locator('html').get_attribute('lang')==lang
-            assert tab.locator('.marque').get_attribute('href')==path
+            assert tab.locator('.marque').get_attribute('href')==path, (tab.url, path, tab.locator('.marque').get_attribute('href'))
+            other='en' if lang=='fr' else 'fr'
+            tab.locator(f'[data-lang="{other}"]').click()
+            assert tab.locator('.marque').get_attribute('href')==('/en/' if other=='en' else '/')
     print('Browser errors',errors[:10])
     assert not errors
     b.close()

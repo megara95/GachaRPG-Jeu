@@ -23,12 +23,13 @@
   const desc = document.querySelector('meta[name="description"]');
   const titreFr = document.title, descFr = desc && desc.content;
 
+  const liens = document.querySelectorAll('a[href^="../"]');
   function langue(l) {
     const dico = Object.assign({}, COMMUN[l], page[l]);
     textes.forEach(e => { e.textContent = dico[e.dataset.t] || fr[e.dataset.t]; });
     document.querySelectorAll("[data-l]").forEach(e => { e.hidden = e.dataset.l !== l; });
     document.documentElement.lang = l;
-    document.querySelectorAll('a[href^="../"]').forEach(a => {
+    liens.forEach(a => {
       const url = new URL(a.href);
       if (a.matches('.marque, [data-t="retour"]')) {
         a.href = l === "fr" ? "/" : "/" + l + "/";
